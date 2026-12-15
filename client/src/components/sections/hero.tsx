@@ -15,7 +15,7 @@ export function HeroSection() {
         description: "Schedule a chat with me!",
         action: (
           <a
-            href="https://calendly.com/vishwanthreddyjakka/30min"
+            href="https://calendly.com/vishwanthreddyjakka/15min"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
@@ -99,7 +99,7 @@ export function HeroSection() {
               </a>
 
               <a
-                href="https://calendly.com/vishwanthreddyjakka/30min"
+                href="https://calendly.com/vishwanthreddyjakka/15min"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-secondary hover:bg-secondary/80 text-secondary-foreground text-sm font-medium rounded-lg transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"

@@ -10,7 +10,7 @@ export const person = {
   email: "vishwanthreddy2601@gmail.com",
   linkedin: "https://www.linkedin.com/in/jvvr/",
   github: "https://github.com/vishwaj1",
-  calendly: "https://calendly.com/vishwanthreddyjakka/30min",
+  calendly: "https://calendly.com/vishwanthreddyjakka/15min",
   resume: `${import.meta.env.BASE_URL}VishwanthReddyJakka_SoftwareEngineer.pdf`,
   photo: profile,
 };
