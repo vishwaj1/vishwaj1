@@ -10,7 +10,7 @@ export const person = {
   email: "vishwanthreddy2601@gmail.com",
   linkedin: "https://www.linkedin.com/in/jvvr/",
   github: "https://github.com/vishwaj1",
-  calendly: "https://calendly.com/vishwanthreddyjakka/30min",
+  calendly: "https://calendly.com/vishwanthreddyjakka/15min",
   /** On the printed card. */
   phone: "+14439922881",
   phoneDisplay: "+1 443 992 2881",
