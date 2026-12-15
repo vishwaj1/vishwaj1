@@ -72,7 +72,8 @@ export default function Hi({ params }: { params?: { n?: string } }) {
   const reduced = useReducedMotion() ?? false;
   const card = parseCardNumber(params?.n);
   const cardLabel = card ? formatCardNumber(card) : null;
-  // Where answers are filed: the card number, or 0 for plain /hi (no card).
+  // Where answers are filed: the card number, or 0 for an invalid card number.
+  // (Plain /hi is now the business landing page, hi-business.tsx.)
   const slot = card ?? 0;
   const printed = card ? questionForCard(card) : genericQuestion;
   const [content, setContent] = useState<CardContent[] | null>(null);

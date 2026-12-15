@@ -11,13 +11,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { CalendarDays, Mail, MessageSquare } from "lucide-react";
-import { ContactButton } from "./ui";
+import { ContactButton, sans, serif as display } from "./ui";
 import photoSmall from "@/assets/profile-sm.jpg";
 import { person } from "./copy";
 import { backendEnabled, looksProfane, submitLead, track } from "./hi-data";
-
-const display = { fontFamily: '"Instrument Serif", "Iowan Old Style", Georgia, serif' } as const;
-const sans = { fontFamily: '"Outfit", system-ui, sans-serif' } as const;
 
 const SITE_URL = "https://vishwanth.dev/hi";
 const monoCls = "font-['IBM_Plex_Mono',ui-monospace,monospace]";
