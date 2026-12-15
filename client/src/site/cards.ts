@@ -54,7 +54,7 @@ export const questions: readonly Question[] = [
   { id: "this-year", text: "What are you hoping happens this year?", chips: ["A change I've been putting off", "Something steady and good", "I honestly don't know yet"], mine: "Find the thing I really want to build. If you're building something too, let's talk." },
 ];
 
-/** Shown on /hi, and for any card number that is missing or out of range. */
+/** Shown for any card number that is missing or out of range (plain /hi is hi-business.tsx). */
 export const genericQuestion: Question = {
   id: "generic",
   text: "What is something you are working on that you wish went faster?",

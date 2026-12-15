@@ -9,6 +9,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/site/home";
 import { CasePage } from "@/site/case";
 import Hi from "@/site/hi";
+import HiBusiness from "@/site/hi-business";
 import { routerBase } from "@/lib/router-base";
 import { ScrollManager } from "@/lib/scroll-manager";
 
@@ -24,7 +25,7 @@ function AppRoutes() {
         <Route path="/vishwaj1/work/:slug" component={WorkRoute} />
       )}
       <Route path="/hi/:n" component={Hi} />
-      <Route path="/hi" component={Hi} />
+      <Route path="/hi" component={HiBusiness} />
       {import.meta.env.DEV && <Route path="/themes" component={Themes} />}
       <Route path="/classic" component={Classic} />
       <Route path="/" component={Home} />
