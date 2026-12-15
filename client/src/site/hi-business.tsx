@@ -10,8 +10,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
-import { CalendarDays, Mail, MessageSquare } from "lucide-react";
-import { ContactButton, sans, serif as display } from "./ui";
+import { CalendarDays, Mail, MessageSquare, Phone } from "lucide-react";
+import { ContactButton, boxSecondary, sans, serif as display } from "./ui";
 import photoSmall from "@/assets/profile-sm.jpg";
 import { person } from "./copy";
 import { backendEnabled, looksProfane, submitLead, track } from "./hi-data";
@@ -392,18 +392,15 @@ export default function HiBusiness() {
         <section className="mt-14 border-t border-white/15 pt-6" aria-label="More about me">
           <p className={`${label} text-[#a39e93]`}>More about me</p>
           <p className="mt-3 text-[16px] leading-relaxed text-[#c9c2b5]">
-            Software engineer with 5+ years building production systems. Based in Charlotte, NC, working with businesses anywhere.
+            Software engineer with 5+ years building production systems, working with businesses anywhere.
           </p>
           <nav className="mt-4 grid grid-cols-2 gap-2" aria-label="More ways to reach me">
-            <ContactButton kind="linkedin" className="justify-start" onClick={() => track("linkedin_clicked", { page: "hi", ref: source })} />
-            <ContactButton kind="resume" className="justify-start" />
-            <ContactButton kind="github" className="justify-start" />
-            <a
-              href={`tel:${person.phone}`}
-              onClick={() => track("call_clicked", { ref: source })}
-              className={`${monoCls} inline-flex min-h-[44px] items-center justify-start gap-2 border border-[#3a352f] px-4 text-[13px] lowercase text-[#f3efe6] hover:border-[#6b645a]`}
-            >
-              {person.phoneDisplay}
+            <ContactButton kind="linkedin" className="w-full" onClick={() => track("linkedin_clicked", { page: "hi", ref: source })} />
+            <ContactButton kind="resume" className="w-full" />
+            <ContactButton kind="github" className="w-full" />
+            <a href={`tel:${person.phone}`} onClick={() => track("call_clicked", { ref: source })} className={`${boxSecondary} w-full`}>
+              <Phone className="h-4 w-4 shrink-0" aria-hidden />
+              <span>{person.phoneDisplay}</span>
             </a>
           </nav>
         </section>
