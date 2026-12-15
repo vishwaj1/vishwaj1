@@ -6,11 +6,13 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 export default defineConfig({
 
-  base: process.env.NODE_ENV === "production" && !process.env.VERCEL ? '/vishwaj1/' : '/',
+  base: '/', // served at the root of vishwanth.dev (Vercel)
   plugins: [
     react(),
     {
-      name: "github-pages-spa-fallback",
+      // Unknown URLs get 404.html (a copy of the app, which shows its not-found page) with a real 404 status.
+      // Known client routes are rewritten to index.html with a 200 in vercel.json.
+      name: "spa-404-fallback",
       closeBundle() {
         const outDir = path.resolve(import.meta.dirname, "dist");
         const index = path.join(outDir, "index.html");
