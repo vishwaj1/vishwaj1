@@ -6,7 +6,7 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 export default defineConfig({
 
-  base: process.env.NODE_ENV === "production" && !process.env.VERCEL ? '/vishwaj1/' : '/',
+  base: '/', // served at the root of vishwanth.dev (Vercel)
   plugins: [
     react(),
     {
