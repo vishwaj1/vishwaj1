@@ -36,10 +36,11 @@ const OUTCOMES: { title: string; body: string }[] = [
 const STEPS: { title: string; body: string }[] = [
   { title: "You talk, I listen", body: "Walk me through a normal week and where the time goes." },
   { title: "I show you 3 things", body: "Three things you could automate, with what each would save you." },
-  { title: "You decide", body: "If one is worth doing, I send a one-page plan and a price. If not, you keep the ideas." },
+  { title: "You decide", body: "If one is worth doing, I send a one-page plan with a fixed price. If AI isn\u2019t the right fix, I\u2019ll tell you. Either way, you keep the ideas." },
 ];
 
 const TRUST: string[] = [
+  "Fixed price before any work starts. Most first fixes take days, not months.",
   "We start small, with one problem, so you see results fast.",
   "Nothing runs without your OK. You can see and stop anything it does.",
   "Your data stays yours, in tools you already use where possible.",
@@ -96,9 +97,11 @@ export default function HiBusiness() {
     };
   }, []);
 
+  // Calendly keeps utm_* on the booking, so bookings can be counted by where they came from.
+  const bookHref = `${person.calendly}?utm_source=${encodeURIComponent(source)}&utm_medium=hi`;
   const onBook = (where: string) => track("calendly_clicked", { page: "hi", where, ref: source });
-  const smsHref = `sms:${person.phone}?&body=${encodeURIComponent(`Hi ${givenName}, I got your card. `)}`;
-  const mailHref = `mailto:${person.cardEmail}?subject=${encodeURIComponent("Got your card")}&body=${encodeURIComponent(
+  const smsHref = `sms:${person.phone}?&body=${encodeURIComponent(source === "card" ? `Hi ${givenName}, I got your card. ` : `Hi ${givenName}, `)}`;
+  const mailHref = `mailto:${person.cardEmail}?subject=${encodeURIComponent(source === "card" ? "Got your card" : "Hi Vishwanth")}&body=${encodeURIComponent(
     "Hi Vishwanth,\n\nWhat's slowing my business down:\n\n",
   )}`;
 
@@ -181,11 +184,14 @@ export default function HiBusiness() {
 
         {/* The one action */}
         <motion.div {...fade(0.12)} ref={ctaRef} className="mt-7">
-          <a href={person.calendly} target="_blank" rel="noreferrer" onClick={() => onBook("hero")} className={primary}>
+          <a href={bookHref} target="_blank" rel="noreferrer" onClick={() => onBook("hero")} className={primary}>
             <CalendarDays className="h-4 w-4" aria-hidden /> book a free 15-min call ↗
           </a>
           <p className="mt-3 text-[15px] leading-snug text-[#c9c2b5]">
             I’ll show you 3 things you can automate. No pitch, no pressure.
+          </p>
+          <p className="mt-2 text-[14px] leading-snug text-[#a39e93]">
+            I built the AI system behind <Link href="/work/lexsy" className="underline underline-offset-4 hover:text-[#f3efe6]">Lexsy</Link>, used by about 50 companies.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <a href={smsHref} onClick={() => track("text_clicked", { ref: source })} className={secondary}>
@@ -224,13 +230,13 @@ export default function HiBusiness() {
           <p id="hi-help" className={`${label} text-[#a39e93]`}>
             What I can do for you
           </p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
             {OUTCOMES.map((o) => (
-              <li key={o.title} className="border border-white/15 px-4 py-4">
-                <p className="text-[1.3rem] leading-tight text-[#f6f1e7]" style={display}>
+              <li key={o.title} className="py-3.5">
+                <p className="text-[1.25rem] leading-tight text-[#f6f1e7]" style={display}>
                   {o.title}
                 </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#c9c2b5]">{o.body}</p>
+                <p className="mt-1 text-[15px] leading-snug text-[#c9c2b5]">{o.body}</p>
               </li>
             ))}
           </ul>
@@ -424,7 +430,7 @@ export default function HiBusiness() {
             className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c0b09]/95 px-[max(1.25rem,env(safe-area-inset-left))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur"
           >
             <a
-              href={person.calendly}
+              href={bookHref}
               target="_blank"
               rel="noreferrer"
               onClick={() => onBook("sticky")}

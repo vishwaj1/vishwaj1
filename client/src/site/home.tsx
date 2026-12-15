@@ -219,6 +219,13 @@ export default function Home() {
                 <ContactButton kind="linkedin" primary onClick={onLinkedIn} className="w-full whitespace-nowrap sm:w-auto sm:px-6" />
                 <ContactButton kind="resume" className="w-full sm:w-auto" />
               </div>
+              <Link
+                href="/hi?ref=home"
+                onClick={() => track("business_door_clicked", { page: "home" })}
+                className={`${mono} mt-5 inline-flex min-h-[44px] items-center text-[13px] lowercase text-[#c9c2b5] underline underline-offset-4 hover:text-[#f3efe6]`}
+              >
+                Run a business? See how I can help →
+              </Link>
             </div>
 
             <motion.figure {...fade(0.08)} className="w-full">
