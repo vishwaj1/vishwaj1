@@ -11,6 +11,10 @@ export const person = {
   linkedin: "https://www.linkedin.com/in/jvvr/",
   github: "https://github.com/vishwaj1",
   calendly: "https://calendly.com/vishwanthreddyjakka/30min",
+  /** On the printed card. */
+  phone: "+14439922881",
+  phoneDisplay: "+1 443 992 2881",
+  cardEmail: "hi@vishwanth.dev",
   resume: `${import.meta.env.BASE_URL}VishwanthReddyJakka_SoftwareEngineer.pdf`,
 };
 

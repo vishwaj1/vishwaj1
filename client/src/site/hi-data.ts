@@ -310,3 +310,25 @@ export async function loadCardContent(): Promise<CardContent[] | null> {
     return null;
   }
 }
+
+// ---------------------------------------------------------------- leads (/hi business page)
+export type NewLead = { problem: string; firstName?: string; contact: string; source?: string };
+
+/** Insert-only: anon can write a lead but never read one back. True on success. */
+export async function submitLead(input: NewLead): Promise<boolean> {
+  if (!backendEnabled) return false;
+  try {
+    const supabase = await getClient();
+    const { error } = await withTimeout(
+      supabase.from("leads").insert({
+        problem: input.problem.trim().slice(0, 1000),
+        first_name: input.firstName?.trim().slice(0, 60) || null,
+        contact: input.contact.trim().slice(0, 120),
+        source: input.source?.slice(0, 40) || null,
+      }),
+    );
+    return !error;
+  } catch {
+    return false;
+  }
+}
