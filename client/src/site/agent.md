@@ -43,5 +43,5 @@ Forward-deployed or product engineering, where engineers work next to the people
 ## Contact
 - LinkedIn: https://www.linkedin.com/in/jvvr/
 - GitHub: https://github.com/vishwaj1
-- Book a call: https://calendly.com/vishwanthreddyjakka/30min
+- Book a call: https://calendly.com/vishwanthreddyjakka/15min
 - Website: https://vishwanth.dev/

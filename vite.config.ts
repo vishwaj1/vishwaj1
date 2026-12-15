@@ -23,6 +23,27 @@ export default defineConfig({
       },
     },
     {
+      // /hi gets its own link preview (iMessage, WhatsApp, LinkedIn): the business card's
+      // QR lands there, and "pass it on" shares it. vercel.json rewrites /hi to hi.html.
+      name: "hi-share-preview",
+      closeBundle() {
+        const outDir = path.resolve(import.meta.dirname, "dist");
+        const index = path.join(outDir, "index.html");
+        if (!fs.existsSync(index)) return;
+        const title = "Vishwanth Reddy Jakka · AI Engineer";
+        const description =
+          "Tell me what slows your business down. I'll fix it. Free 15-min call: I'll show you 3 things you can automate.";
+        const html = fs
+          .readFileSync(index, "utf8")
+          .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1https://vishwanth.dev/hi$2`);
+        fs.writeFileSync(path.join(outDir, "hi.html"), html);
+      },
+    },
+    {
       // /llms.txt: the home page's "agent" view, published for AI tools. One source: client/src/site/agent.md
       name: "llms-txt",
       configureServer(server) {
