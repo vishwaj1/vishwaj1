@@ -54,9 +54,9 @@ export type Story = {
 const trustPassportLinks: readonly StoryLink[] = [
   { label: "open the live pilot", href: "https://trust-passport-iota.vercel.app" },
 ];
-/** Points at one build: update it when a new version ships. */
+/** Fixed address: the relay redirects it to the current build. */
 const unscrollLinks: readonly StoryLink[] = [
-  { label: "download for android (apk)", href: "https://unscroll-relay.vishwanthreddy2601.workers.dev/app/unscroll-1010.apk" },
+  { label: "download for android (apk)", href: "https://unscroll-relay.vishwanthreddy2601.workers.dev/download" },
 ];
 /** Standalone pages served as they are from client/public. */
 const deployDayLinks: readonly StoryLink[] = [
