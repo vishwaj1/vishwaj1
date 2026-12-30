@@ -1,6 +1,7 @@
 import profile from "@/assets/profile-hero.jpg";
 import prettyPrompt from "@/assets/projects/pretty-prompt.jpg";
 import webTalk from "@/assets/projects/web-talk.png";
+import unscroll from "@/assets/projects/unscroll.jpg";
 import deployDay from "@/assets/projects/deploy-day.jpg";
 import studyGuide from "@/assets/projects/study-guide.jpg";
 import rafterLoop from "@/assets/projects/rafterloop.jpg";
@@ -45,6 +46,10 @@ export type Story = {
   footnote?: string;
 };
 
+/** Points at one build: update it when a new version ships. */
+const unscrollLinks: readonly StoryLink[] = [
+  { label: "download for android (apk)", href: "https://unscroll-relay.vishwanthreddy2601.workers.dev/app/unscroll-1010.apk" },
+];
 /** Standalone pages served as they are from client/public. */
 const deployDayLinks: readonly StoryLink[] = [
   { label: "play level 1", href: `${import.meta.env.BASE_URL}deploy-day.html` },
@@ -122,6 +127,10 @@ export const cases = {
     when: "Dec 2026",
     role: "Solo project",
     kind: "project",
+    links: unscrollLinks,
+    images: [
+      { src: unscroll, alt: "Three Unscroll screens: setup, the Today clock, and the Rules list", width: 1400, height: 875 },
+    ],
     sections: [
       {
         heading: "The room",
@@ -267,6 +276,7 @@ export const builds: readonly {
     unit: "wait before any rule gets looser",
     line: "An Android app that turns a conversation with Claude into phone rules the device enforces on its own, even offline. Stricter changes apply at once; looser ones wait.",
     note: "claude proposes, the phone decides",
+    links: unscrollLinks,
   },
   {
     slug: "deploy-day",
