@@ -401,12 +401,12 @@ export default function HiBusiness() {
             Software engineer with 5+ years building production systems, working with businesses anywhere.
           </p>
           <nav className="mt-4 grid grid-cols-2 gap-2" aria-label="More ways to reach me">
-            <ContactButton kind="linkedin" className="w-full" onClick={() => track("linkedin_clicked", { page: "hi", ref: source })} />
-            <ContactButton kind="resume" className="w-full" />
-            <ContactButton kind="github" className="w-full" />
-            <a href={`tel:${person.phone}`} onClick={() => track("call_clicked", { ref: source })} className={`${boxSecondary} w-full`}>
+            <ContactButton kind="linkedin" text="linkedin" className="w-full whitespace-nowrap" onClick={() => track("linkedin_clicked", { page: "hi", ref: source })} />
+            <ContactButton kind="resume" className="w-full whitespace-nowrap" />
+            <ContactButton kind="github" className="w-full whitespace-nowrap" />
+            <a href={`tel:${person.phone}`} onClick={() => track("call_clicked", { ref: source })} aria-label={`Call ${person.phoneDisplay}`} className={`${boxSecondary} w-full whitespace-nowrap`}>
               <Phone className="h-4 w-4 shrink-0" aria-hidden />
-              <span>{person.phoneDisplay}</span>
+              <span>call me</span>
             </a>
           </nav>
         </section>
