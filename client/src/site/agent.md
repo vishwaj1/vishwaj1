@@ -30,6 +30,7 @@ Forward-deployed engineer.
 - Cloud and delivery: AWS, Docker, GitHub Actions CI/CD, monitoring, RBAC, tenant isolation
 
 ## Projects
+- Trust Passport: consent-first verification for families arranging marriages across India and the US. Live pilot on test data, with simulated vendors. Story: https://vishwanth.dev/work/trust-passport Pilot: https://trust-passport-iota.vercel.app
 - Unscroll (Dec 2026, solo, pre-release): an Android app that turns a conversation with Claude into phone rules you can't undo on impulse. A 21-tool MCP server lets Claude propose rules; an on-device policy engine enforces them, even offline, and delays any loosening by 24 hours by default. Kotlin, Jetpack Compose, TypeScript, Cloudflare Workers. https://vishwanth.dev/work/unscroll
 - Deploy Day + Claude FDE study guide (2026, independent study project, not affiliated with Anthropic): a study guide that condenses seven free Claude Academy courses into five modules, and a browser game where beginners practice catching AI mistakes before they reach a client (Level 1 playable, five more planned). https://vishwanth.dev/work/deploy-day
 - RafterLoop (Nov 2026 to present, founder): a side business offering custom systems for U.S. residential roofing companies. Site and content are live; validation stage, no client yet. Next.js, React, TypeScript, Vercel. https://vishwanth.dev/work/rafterloop

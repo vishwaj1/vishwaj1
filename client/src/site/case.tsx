@@ -1,10 +1,28 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { goBackOr } from "@/lib/scroll-manager";
-import { cases, type Story } from "./copy";
+import { cases, type Shot, type Story } from "./copy";
 import { track } from "./hi-data";
 import { boxSecondary, Closing, label, mono, sans, serif } from "./ui";
 
+function Figure({ image, className = "", eager = false }: { image: Shot; className?: string; eager?: boolean }) {
+  return (
+    <figure className={className}>
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className="h-auto w-full border border-[#2a2622]"
+        // Never larger than the file, so small screenshots stay sharp.
+        style={{ maxWidth: image.width }}
+      />
+      {image.caption && <figcaption className={`${label} mt-2`}>{image.caption}</figcaption>}
+    </figure>
+  );
+}
 
 export function CasePage({ slug }: { slug: string }) {
   const aliases: Record<string, keyof typeof cases> = { pantry: "umbc" };
@@ -52,15 +70,7 @@ export function CasePage({ slug }: { slug: string }) {
             {story.images && (
               <div className="mt-8 space-y-4">
                 {story.images.map((image) => (
-                  <img
-                    key={image.src}
-                    src={image.src}
-                    alt={image.alt}
-                    width={image.width}
-                    height={image.height}
-                    decoding="async"
-                    className="h-auto w-full border border-[#2a2622]"
-                  />
+                  <Figure key={image.src} image={image} eager />
                 ))}
               </div>
             )}
@@ -91,6 +101,7 @@ export function CasePage({ slug }: { slug: string }) {
                     )}
                     {section.after && <p>{section.after}</p>}
                   </div>
+                  {section.image && <Figure image={section.image} className="mt-6" />}
                 </section>
               ))}
             </div>
