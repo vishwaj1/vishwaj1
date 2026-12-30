@@ -16,7 +16,7 @@ const experiences = [
   {
     title: "Software Engineer",
     company: "University of Maryland Baltimore County",
-    period: "Aug 2024 - May 2025",
+    period: "Aug 2023 - May 2025",
     description: [
       "Delivered Campus Pantry, a real-time meal-reservation site that lowers food waste and aids food-insecure students.",
       "Built React and TypeScript front end with Redux and Google Maps, mobile loads under one second for more than two thousand users.",
@@ -25,14 +25,13 @@ const experiences = [
     ]
   },
   {
-    title: "Full Stack Developer",
+    title: "Software Engineer",
     company: "Polycom Inc",
-    period: "April 2022 - May 2023",
+    period: "Apr 2021 - May 2023",
     description: [
-      "Helped rebuild a hospital dashboard using React + TypeScript, cutting load time by 35% and improving overall user experience.",
-      "Developed secure APIs in Node.js for patient scheduling and reports, using JWT/OAuth for login and data protection.",
-      "Containerized the app using Docker, and worked on Kubernetes deployment with auto-scaling and smooth updates.",
-      "Added an AI-powered feature that suggests diagnosis codes using a BERT model, reducing manual work for doctors by 22%."
+      "Built REST services, data models, and interfaces for enterprise scheduling, reporting, and workflow features with role-based access control.",
+      "Improved reporting dashboard performance by 35% through query and data-flow optimizations.",
+      "Contributed to a BERT-assisted document classification workflow that suggested categories to reviewers, reducing repetitive manual review by 22%."
     ]
   }
 ];
