@@ -60,7 +60,7 @@ const unscrollLinks: readonly StoryLink[] = [
 ];
 /** Standalone pages served as they are from client/public. */
 const deployDayLinks: readonly StoryLink[] = [
-  { label: "play level 1", href: `${import.meta.env.BASE_URL}deploy-day.html` },
+  { label: "play deploy day", href: `${import.meta.env.BASE_URL}deploy-day.html` },
   { label: "open the study guide", href: `${import.meta.env.BASE_URL}study-guide.html` },
 ];
 const rafterLoopLinks: readonly StoryLink[] = [{ label: "open rafterloop.com", href: "https://www.rafterloop.com/" }];
@@ -233,7 +233,7 @@ export const cases = {
     kind: "project",
     links: deployDayLinks,
     images: [
-      { src: deployDay, alt: "Deploy Day start screen: Rosa's bakery storefront and a Start Level 1 button", width: 1280, height: 800 },
+      { src: deployDay, alt: "Deploy Day start screen: Rosa's bakery storefront above a map of the game's six levels", width: 1280, height: 800 },
       { src: studyGuide, alt: "Study guide, module 1: AI capabilities and limitations, with its four properties", width: 1280, height: 800 },
     ],
     sections: [
@@ -247,7 +247,7 @@ export const cases = {
       },
       {
         heading: "The game",
-        body: "In Deploy Day, you’re a new engineer whose first client is a bakery with an AI intern. You review six of the intern’s drafts, decide whether each is made up, missing context, out of date or good to ship, then pick the fix. Level 1 is playable, and five more levels are planned.",
+        body: "In Deploy Day, you’re a new engineer with six clients in one week: a bakery, a dental clinic, a bike shop, a travel agency, a law office and, for the final level, a food bank. In each case you decide what went wrong with the AI’s work, pick the fix, and see what would have happened to the client. Along the way you learn to spot made-up answers, choose models, check API calls, fix agents and connect systems with MCP.",
       },
       {
         heading: "My role",
@@ -348,7 +348,7 @@ export const builds: readonly {
     when: "2026",
     stat: "7",
     unit: "free Claude Academy courses, condensed into five modules",
-    line: "An interactive way to learn forward deployed engineering with Claude. The study guide condenses the courses, and the browser game lets beginners practice catching AI mistakes before they reach a client.",
+    line: "An interactive way to learn forward deployed engineering with Claude. The study guide condenses the courses, and the six-level browser game lets beginners practice the job: catching AI mistakes, writing briefs, checking API calls, fixing agents and connecting systems.",
     note: "made it up, missing context, out of date, or good to ship?",
     links: deployDayLinks,
   },
