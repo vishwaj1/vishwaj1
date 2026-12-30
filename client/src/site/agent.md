@@ -14,7 +14,7 @@ Forward-deployed engineer.
 - Founding Engineer, AI Platform, Lexsy.ai (Jul 2025 to present, remote)
 - Built most of a legal workspace for startup founders and their lawyers, serving about 50 clients
 - Two role-scoped agents: Ask Lexsy (knows the founder's company, collects missing facts, drafts documents) and a lawyer agent
-- MCP layer: a 106-tool internal server and a 13-tool public server; agents prepare work, only a lawyer can approve, send for signature, or message the client
+- MCP layer: an internal server of about 20 tools and a 13-tool public server; agents prepare work, only a lawyer can approve, send for signature, or message the client
 - Matter engine (incorporation, hiring, SAFEs, equity grants, NDAs), Word-template drafting with redlines, Dropbox Sign, RAG over client data rooms
 - Principle: models suggest, rules decide, people approve
 
@@ -30,6 +30,10 @@ Forward-deployed engineer.
 - Cloud and delivery: AWS, Docker, GitHub Actions CI/CD, monitoring, RBAC, tenant isolation
 
 ## Projects
+- Trust Passport: consent-first verification for families arranging marriages across India and the US. Live pilot on test data, with simulated vendors. Story: https://vishwanth.dev/work/trust-passport Pilot: https://trust-passport-iota.vercel.app
+- Unscroll (Dec 2026, solo, pre-release): an Android app that turns a conversation with Claude into phone rules you can't undo on impulse. A 21-tool MCP server lets Claude propose rules; an on-device policy engine enforces them, even offline, and delays any loosening by 24 hours by default. Kotlin, Jetpack Compose, TypeScript, Cloudflare Workers. https://vishwanth.dev/work/unscroll
+- Deploy Day + Claude FDE study guide (2026, independent study project, not affiliated with Anthropic): a study guide that condenses seven free Claude Academy courses into five modules, and a six-level browser game where beginners practice the job: catching AI mistakes, writing briefs, checking API calls, fixing agents and connecting systems. https://vishwanth.dev/work/deploy-day
+- RafterLoop (Nov 2026 to present, founder): a side business offering custom systems for U.S. residential roofing companies. Site and content are live; validation stage, no client yet. Next.js, React, TypeScript, Vercel. https://vishwanth.dev/work/rafterloop
 - Pretty Prompt: rewrites a prompt, scores it, and keeps the history. https://prettyprompt.vercel.app/
 - Web Talk: say what you want, and the browser does the next thing. https://github.com/vishwaj1/Web-Talk
 

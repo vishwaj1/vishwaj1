@@ -3,36 +3,36 @@ import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 const experiences = [
   {
-    title: "Software Engineer",
+    title: "Founding Engineer, AI Platform",
     company: "Lexsy.ai",
     period: "July 2025 - Present",
     description: [
-      "Building and scaling a legal-tech automation platform with a microservices architecture (Node.js, Express, PostgreSQL, Docker, Temporal).",
-      "Developed secure, role-based client and lawyer workflows, enabling automated compliance document generation (Stripe, DocuSign, Dropbox integrations).",
-      "Designed RESTful APIs and inter-service communication protocols to streamline onboarding, engagement agreements, and regulatory filings.",
-      "Improved front-end experience by implementing responsive React/Next.js components with real-time workflow tracking."
+      "Joined as the founding engineer and built most of the product before the team grew: a founder portal and a lawyer portal on one shared company record, serving ~50 clients.",
+      "Built two role-scoped AI agents and the MCP layer behind them, an internal server of about 20 tools and a 13-tool public server. Agents prepare work, but only a lawyer can approve, send for signature, or message the client.",
+      "Automated document drafting on Word templates with redlines, and tied signing through Dropbox Sign to the company record, so the data room, matter, and cap table update when the last signature lands.",
+      "Architected React/TypeScript portals on Node.js/NestJS and PostgreSQL/Supabase with tenant isolation, audit-logged agent actions, and RAG over client data rooms."
     ]
   },
   {
     title: "Software Engineer",
     company: "University of Maryland Baltimore County",
-    period: "Aug 2024 - May 2025",
+    period: "Aug 2023 - May 2025",
     description: [
       "Delivered Campus Pantry, a real-time meal-reservation site that lowers food waste and aids food-insecure students.",
       "Built React and TypeScript front end with Redux and Google Maps, mobile loads under one second for more than two thousand users.",
       "Designed REST and GraphQL APIs with Node.js, Express, PostgreSQL, implemented JWT role-based auth, and sustained about 3000 reservation requests per day with an error rate under one percent.",
-      "Containerised services in Docker and wired a GitHub Actions CI/CD pipeline for blue-green deployments on AWS EC2 and RDS, added OpenTelemetry and Grafana monitoring that cut average API latency from 450 ms to 180 ms."
+      "Containerised services in Docker and wired a GitHub Actions CI/CD pipeline for blue-green deployments on AWS EC2 and RDS, with OpenTelemetry and Grafana monitoring.",
+      "Cut average API latency from 450 ms to 180 ms through profiling and SQL optimization."
     ]
   },
   {
-    title: "Full Stack Developer",
+    title: "Software Engineer",
     company: "Polycom Inc",
-    period: "April 2022 - May 2023",
+    period: "Apr 2021 - May 2023",
     description: [
-      "Helped rebuild a hospital dashboard using React + TypeScript, cutting load time by 35% and improving overall user experience.",
-      "Developed secure APIs in Node.js for patient scheduling and reports, using JWT/OAuth for login and data protection.",
-      "Containerized the app using Docker, and worked on Kubernetes deployment with auto-scaling and smooth updates.",
-      "Added an AI-powered feature that suggests diagnosis codes using a BERT model, reducing manual work for doctors by 22%."
+      "Built REST services, data models, and interfaces for enterprise scheduling, reporting, and workflow features with role-based access control.",
+      "Improved reporting dashboard performance by 35% through query and data-flow optimizations.",
+      "Contributed to a BERT-assisted document classification workflow that suggested categories to reviewers, reducing repetitive manual review by 22%."
     ]
   }
 ];

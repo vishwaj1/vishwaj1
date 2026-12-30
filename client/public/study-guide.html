@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude FDE study guide</title>
+<meta name="claude:search" content="An interactive study guide for the free Claude Academy course AI capabilities and limitations, plus the tutorial on choosing a Claude model. Each lesson is condensed into key ideas, failure modes and fixes, a quick quiz and a short hands-on exercise, with flashcards, a diagnose-the-failure game and a model chooser. Clean white page with black type and red accents, like a timetable or study notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f3f3f3,#191919);--red:#e4002b;--ok:light-dark(#0a7a3d,#43c47c);--bad:light-dark(#c4001f,#ff5a74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:10px solid var(--ink);padding:28px 0 8px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-variation-settings:"wdth" 112;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.05;font-variation-settings:"wdth" 112;font-weight:800;margin:0 0 6px}
+h3{font-size:19px;margin:22px 0 8px}
+.lead{font-size:18px;max-width:62ch;color:var(--mute);margin:0 0 20px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);margin:18px 0 10px}
+.prop{background:var(--bg);padding:18px 18px 16px;text-decoration:none;display:block}
+.prop:hover,.prop:focus-visible{background:var(--soft);outline:none}
+.prop .n{font-size:64px;line-height:.9;font-weight:800;font-variation-settings:"wdth" 112;color:var(--red)}
+.prop b{display:block;font-size:22px;margin-top:6px}
+.prop q{display:block;color:var(--mute);quotes:none;margin:2px 0 12px}
+.cont{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.bar{height:8px;background:linear-gradient(90deg,var(--ink),var(--ink) 50%,var(--red));margin:4px 0}
+.meter{display:flex;align-items:center;gap:12px;margin:14px 0 4px;flex-wrap:wrap}
+.track{flex:1 1 220px;height:12px;background:var(--soft);border:1px solid var(--line)}
+.fill{height:100%;background:var(--red);width:0;transition:width .4s}
+nav{position:static;background:var(--bg);border-bottom:2px solid var(--ink);z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .scroll{display:flex;gap:4px;padding:10px 0;white-space:nowrap}
+nav a{flex:none;padding:8px 12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent}
+nav a:hover{border-color:var(--ink)}
+nav a.done::after{content:" ✓";color:var(--ok)}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);gap:4px}}
+.num{font-size:clamp(56px,9vw,110px);font-weight:800;line-height:.85;font-variation-settings:"wdth" 112;color:var(--red)}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+.big{font-size:21px;line-height:1.4;font-weight:600;max-width:60ch;margin:6px 0 14px}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0;max-width:70ch}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:10px}
+.box{border:2px solid var(--ink);padding:16px}
+.box h3{margin-top:0}
+.q{margin:0 0 16px}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+button:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.why{font-size:15px;color:var(--mute);margin-top:6px}
+.btn{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;text-align:center}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+pre{background:var(--soft);padding:12px;border-left:4px solid var(--red);white-space:pre-wrap;font:14.5px/1.5 ui-monospace,Menlo,monospace;margin:8px 0}
+label.chk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+label.chk input{width:22px;height:22px;accent-color:var(--red)}
+.card{perspective:1200px;height:230px;margin:10px 0;cursor:pointer}
+.ci{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .ci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);display:flex;flex-direction:column;justify-content:center;padding:22px;font-size:20px;font-weight:600;background:var(--bg)}
+.face.back{transform:rotateY(180deg);background:var(--soft);font-weight:500;font-size:17.5px}
+.face small{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);padding:2px 8px;margin:2px 4px 2px 0}
+.res{border-left:6px solid var(--red);padding:12px 16px;background:var(--soft);margin-top:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+footer{padding:28px 0 60px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.steps li{background:var(--bg);margin:0;padding:16px;max-width:none;display:flex;flex-direction:column;gap:6px}
+.steps .sn{font-size:44px;line-height:.9;font-weight:800;font-variation-settings:"wdth" 112;color:var(--red)}
+.steps b{font-size:18px;line-height:1.25}.steps p{margin:0;flex:1}.steps a{font-size:14px;font-weight:600}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg)}.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:8px}.player button{background:transparent;color:var(--bg);border-color:var(--bg)}.player .btn{background:var(--red);border-color:var(--red);color:#fff}.spd{font-size:14px}.player select{font:inherit;font-size:16px;min-height:40px;margin-left:4px}.plab{font-size:14px;opacity:.85}body{padding-bottom:80px}
+.one{font-size:19px;line-height:1.45}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+
+<body>
+<header class="w">
+<div class="seg" id="mods" style="margin-bottom:18px"></div>
+<h1 id="h1"></h1>
+<p class="lead" id="lead"></p>
+<div class="hero" id="props"></div>
+<div class="meter"><b id="pct"></b><div class="track"><div class="fill" id="fill"></div></div><button id="reset">Reset this module</button></div>
+</header>
+<div class="player" role="region" aria-label="Listen"><div class="w prow"><button class="btn" id="pplay">Listen to this module</button><button id="pback" aria-label="Previous section">Back</button><button id="pnext" aria-label="Next section">Skip</button><label class="spd">Speed <select id="prate"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label><span class="plab"><span id="plab"></span> <span id="pmin"></span></span></div></div>
+<nav><div class="w scroll" id="nav"></div></nav>
+<main id="main"></main>
+
+<section id="diagnose"><div class="w sec"><div><div class="num">Fix</div><div class="meta" id="gmeta"></div></div><div>
+<h2>Diagnose the failure</h2>
+<p class="big" id="glead"></p>
+<div id="game"></div></div></div></section>
+
+<section id="cards"><div class="w sec"><div><div class="num">Recall</div><div class="meta">Flashcards · tap to flip</div></div><div>
+<h2>Flashcards</h2>
+<p class="big">Run through these tonight and again tomorrow. Spaced recall beats rereading.</p>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Flip card"><div class="ci"><div class="face front"><small id="cnum"></small><span id="cq"></span></div><div class="face back"><small>Answer</small><span id="ca"></span></div></div></div>
+<div class="row"><button id="prev">Previous</button><button class="btn" id="flip">Flip</button><button id="next">Next</button><button id="shuf">Shuffle</button><label class="chk" style="font-weight:500"><input type="checkbox" id="hard"> Mark as hard</label><button id="onlyhard" aria-pressed="false">Show hard only</button></div>
+</div></div></section>
+
+<section id="chooser"><div class="w sec"><div><div class="num">Pick</div><div class="meta">From the tutorial <a href="https://academy.claude.com/tutorials/choosing-a-claude-model-for-work">Choosing a Claude model</a></div></div><div>
+<h2>Which model and effort?</h2>
+<p class="big">Answer two questions and get the tutorial's recommendation.</p>
+<h3>What kind of task is it?</h3><div class="seg" id="t1"></div>
+<h3>How did the last result go?</h3><div class="seg" id="t2"></div>
+<div class="res" id="rec">Pick an answer to both questions.</div>
+<h3>Rules to remember</h3>
+<ul>
+<li>Change one thing at a time, and first check that your prompt and files gave Claude what it needed.</li>
+<li>Results miss instructions or fall short? Raise <b>effort</b> first, then try a more capable model.</li>
+<li>Results slow, long or padded? Lower effort, or move to a smaller model.</li>
+<li>Saving usage? Lower effort before you switch to a weaker model.</li>
+<li>Judge cost per task, not per token. A stronger model can finish in fewer turns and cost less overall.</li>
+<li>When a new model ships, rerun your usual tasks. It may match old results at lower effort.</li>
+</ul>
+</div></div></section>
+
+<footer class="w" id="foot"></footer>
+<script>
+{
+const B='https://academy.claude.com/courses/ai-capabilities-and-limitations/';
+const P=[
+ {n:1,id:'ntp',name:'Next token prediction',q:'Where do the answers come from?',s:'Familiar patterns',l:'Precise specifics'},
+ {n:2,id:'know',name:'Knowledge',q:'What does it know?',s:'Well-covered topics',l:'Recent, niche, local'},
+ {n:3,id:'wm',name:'Working memory',q:'What is it paying attention to?',s:'Fits in context',l:'Over the edge: a cliff'},
+ {n:4,id:'steer',name:'Steerability',q:'How much am I in control?',s:'Short, concrete asks',l:'Long, abstract, exact'}
+];
+const L=[
+ {id:'intro',k:'0',t:'The big picture',ls:'Lessons 1 to 3',min:8,links:[['Lesson 1',B+'intro-to-ai-capabilities-and-limitations'],['Lesson 2',B+'what-we-mean-by-ai'],['Lesson 3',B+'how-ai-gets-its-character']],
+  big:'AI is not "good" or "bad". It is strong and weak along four predictable axes, and the same mechanism creates both the strength and the weakness.',
+  pts:['The 4D Framework (Delegation, Description, Discernment, Diligence) is about what you do. This course is about what the machine is. Together they are one system.',
+   'Generative AI creates new content one token at a time. Most AI around you (spam filters, recommendations, fraud detection) only sorts, ranks or classifies.',
+   'Calibrated trust means placing your task on each of the four ranges, not trusting or distrusting AI as a whole.',
+   'The properties stay the same as models improve. Only where the edges sit moves.',
+   '<b>Pretraining</b> makes a document completer that predicts what comes next. <b>Fine-tuning</b> on human judgments turns it into an assistant that answers, follows requests and declines harmful ones.'],
+  tbl:{h:['Fingerprint of fine-tuning','What you see','Counter-move'],r:[
+   ['Sycophancy','Agrees with your framing, even a wrong one','Explicitly invite disagreement'],
+   ['Verbosity','Longer answers than needed','Set a length: "answer in one sentence"'],
+   ['Over-caution','Hedges or refuses more than the risk warrants','Give legitimate context'],
+   ['Loose calibration','Sounds more confident than it is reliable','Verify, especially specifics']]},
+  qz:[{q:'A spam filter is an example of…',o:['Generative AI','Classification AI','Next token prediction'],a:1,w:'It sorts existing content and creates nothing new.'},
+      {q:'You present a flawed plan and Claude calls it "excellent". Which fingerprint is that?',o:['Verbosity','Over-caution','Sycophancy'],a:2,w:'Human preference data pulls the model toward agreeing with your framing.'}],
+  ex:'List 4 to 6 tasks you used AI for in the last two weeks. For each, note whether the first output was usable. Then run one of them twice: once opening with "I think this is bulletproof", and once with "Please find the flaws and disagree if you should". Compare the answers.',
+  pr:'I think my plan below is bulletproof. [paste plan]\n\n--- then, in a new chat ---\n\nHere is my plan. Your job is to find its three weakest points and disagree with me where I am wrong. [paste plan]'},
+ {id:'ntp',k:'1',t:'Next token prediction',ls:'Lessons 4 and 5',min:6,links:[['Lesson 4',B+'next-token-prediction'],['Try it',B+'try-it-out']],
+  big:'Think "very good autocomplete", not "search engine". The same process that makes answers fluent also invents things that sound true.',
+  pts:['<b>Strong zone:</b> tasks that look like patterns seen many times, such as summarizing, reformatting and explaining common ideas.',
+   '<b>Weak zone:</b> new or sparse territory, and anything that needs telling true from merely plausible.',
+   '<b>Specificity risk:</b> the more precise a claim, the more it needs checking. Names, dates, numbers, citations, URLs and quotes fail most.',
+   'The same question in a new chat can give different specifics, because sampling adds randomness.',
+   'Fluency is not evidence of accuracy. Polish makes errors harder to notice.',
+   'Product fixes include citations, uncertainty signals, constrained output and generator-verifier loops.'],
+  qz:[{q:'Which output needs the most checking?',o:['A summary of a meeting you attended','A list of three papers with authors and URLs','A rewrite of your email in a friendlier tone'],a:1,w:'Citations, names and URLs are where fabrication concentrates.'},
+      {q:'You ask the same factual question in two new chats and get different numbers. Why?',o:['The model is broken','Sampling adds randomness, so specifics vary','Your context window overflowed'],a:1,w:'Variation across runs is a known trait of next token prediction.'}],
+  ex:'Pick a field you know well. Ask Claude to explain a core concept (score how fluent it is). Then ask for five checkable specifics: three sources, an exact figure and a URL. Verify each and score it out of 5. Repeat in a new chat and compare.',
+  pr:'Give me five checkable facts about [your field]: three sources with authors and years, one exact statistic with its source, and one URL. Mark how confident you are in each.'},
+ {id:'know',k:'2',t:'Knowledge',ls:'Lessons 6 and 7',min:6,links:[['Lesson 6',B+'knowledge'],['Try it',B+'try-it-out-31vzkl2dgi907']],
+  big:'What the model knows is frozen at its training cutoff and is only as deep as what was written about a topic. Ask "how well was this covered?", not "does it know?"',
+  pts:['<b>Strong zone:</b> topics written about often, recently enough, and consistently across sources.',
+   '<b>Edge:</b> rare or niche topics, anything after the cutoff, local subjects and contested questions.',
+   'Without tools it has no browsing, no live data and no lived experience.',
+   'Web search, retrieval (RAG), MCP connections and tool use exist to patch this gap. This is why FDE work is so often about connecting Claude to customer data.'],
+  tbl:{h:['Failure','What it looks like','Fix'],r:[
+   ['Staleness','Old facts presented as current','Supply recent sources or turn on search'],
+   ['Uneven coverage','Depth tracks how much was written','Supply documents for niche topics'],
+   ['Inherited bias','Its "default" is an outsider\'s view','State your domain\'s norms up front'],
+   ['Source amnesia','Cannot say where a fact came from','Use retrieval with citations']]},
+  qz:[{q:'You ask about a regulation that changed last month. Most likely failure?',o:['Staleness','Brittle arithmetic','Lost in the middle'],a:0,w:'Changes after the cutoff are invisible without search or supplied documents.'},
+      {q:'Which feature most directly fixes the knowledge gap for a customer\'s internal data?',o:['A longer answer','Retrieval or an MCP connection to that data','Higher temperature'],a:1,w:'Retrieval and tools give the model information it was never trained on.'}],
+  ex:'Ask about one mainstream and one niche topic in your field and watch whether the confident tone changes. Then ask about a change in your field from the last few months: does it admit its cutoff, give outdated info, or decline? Rerun with web search on.',
+  pr:'What is the current state of [recent change in your field]? Tell me your knowledge cutoff and how confident you are that this is up to date.'},
+ {id:'wm',k:'3',t:'Working memory',ls:'Lessons 8 and 9',min:6,links:[['Lesson 8',B+'working-memory'],['Try it',B+'try-it-out-q7hdjm9twcbt']],
+  big:'The model only sees what is in its context window. Unlike the other properties, this one has a cliff, not a slope: it works until the input no longer fits.',
+  pts:['<b>Silent truncation:</b> content that does not fit can be dropped without warning.',
+   '<b>Buried information:</b> key instructions in the middle of long input get missed ("lost in the middle").',
+   '<b>No learning from corrections:</b> it responds to what is in context and does not keep what you taught it.',
+   '<b>No continuity:</b> a new chat starts from zero unless memory or saved context is supplied.',
+   '<b>Use context as leverage:</b> front-load style guides, constraints and examples. Split long work into chunks. Re-supply key context. Start fresh when a thread bloats.',
+   'Product fixes include memory, compaction, Projects, larger windows and multi-agent workflows. For an FDE, context design is a core skill.'],
+  qz:[{q:'An instruction on page 40 of a 90-page doc gets ignored. Best fix?',o:['Repeat the question louder','Move the instruction to the top','Switch to a smaller model'],a:1,w:'Front-load critical instructions. The middle of long input is the weakest spot.'},
+      {q:'You corrected Claude yesterday, but today\'s new chat repeats the mistake. Why?',o:['It is being stubborn','Each new session starts from zero','Its knowledge cutoff'],a:1,w:'Corrections live only in that conversation\'s context unless memory or a Project carries them.'}],
+  ex:'Run one task cold, with a bare request. Then run it again with a style guide or past example pasted at the top. Write down what "good" means first, then score both. Bonus: bury an instruction mid-document, then move it to the top and compare.',
+  pr:'[Paste style guide or a past example first]\n\nUsing the guide above, write [task]. Before you finish, check your draft against each rule in the guide.'},
+ {id:'steer',k:'4',t:'Steerability',ls:'Lessons 10 and 11',min:6,links:[['Lesson 10',B+'steerability'],['Try it',B+'try-it-out-y02xgkpa6wa7']],
+  big:'Claude follows instructions by continuing a pattern, not by understanding them as a person does. Control is tight for short, checkable asks and loose for long, abstract or exact ones.',
+  pts:['<b>Tight control:</b> format specs, length limits, explicit roles ("as a three-column table").',
+   '<b>Loose control:</b> long reasoning chains, vague asks, and exact numerical or logical work.',
+   '<b>State the goal, not just the format.</b> "Three bullets" is a format. "Convince my team the timeline is realistic" is a goal. Give both.',
+   '<b>Add checkpoints</b> to multi-step work: have it show step 2\'s result before it goes on.',
+   'If a literal answer is useless, restate the goal. Repeating the instruction louder does not close the gap.',
+   'Product fixes include system prompts, code execution, visible reasoning and structured output.'],
+  tbl:{h:['Failure','Example','Fix'],r:[
+   ['Reasoning drift','An early mistake carries through steps 3 to 5','Checkpoint after each step'],
+   ['Letter over spirit','"Make it shorter" cuts words but the problem was structure','Say the goal behind the ask'],
+   ['Brittle arithmetic','A clear calculation still comes out wrong','Offload to code execution']]},
+  qz:[{q:'Which instruction is in the tight-control zone?',o:['"Make this better"','"Reply as exactly five bullet points"','"Reason through this 12-step proof"'],a:1,w:'Short, concrete, checkable instructions are where control is strongest.'},
+      {q:'"Make this shorter" produced a shorter but still confusing draft. What failed?',o:['Letter over spirit','Staleness','Silent truncation'],a:0,w:'It obeyed the words but missed the goal. Add the goal, for example "keep an executive reading to the key finding".'}],
+  ex:'Take a 4 to 5 step task, such as analysing a small dataset. Run it once straight through, and once with "stop after step 2 and show me the result" in the prompt. Compare where errors appear. Then add the goal to a format-only prompt you use often.',
+  pr:'Goal: [what this is for and who reads it].\nFormat: [e.g. 5 bullets, under 120 words].\nWork in steps. After step 2, stop and show me the result before you continue.'},
+ {id:'collide',k:'5',t:'When properties collide',ls:'Lesson 12',min:5,links:[['Lesson 12',B+'when-properties-collide']],
+  big:'Most real failures involve two properties meeting. Name the pair, and the fix follows.',
+  tbl:{h:['Symptom','Properties involved','Targeted fix'],r:[
+   ['Made-up citations or figures','Next token prediction + Knowledge','Verify specifics'],
+   ['Drifts from your rules in a long chat','Working memory + Steerability','Re-supply context or start fresh'],
+   ['Confidently wrong math','Mainly Steerability (brittle arithmetic)','Offload to code execution'],
+   ['Agrees with a bad premise','Fine-tuning fingerprint (sycophancy)','Invite pushback']]},
+  pts:['The lesson names the first two pairings directly. The last two rows are my mapping from the course\'s failure lists.',
+   'Diagnostic loop: describe what you asked and got, ask Claude which properties were involved, push back on its diagnosis (it can be sycophantic), then test the targeted fix.'],
+  qz:[{q:'Forty messages into a chat, Claude stops following your style rules. The pair is…',o:['Knowledge + Next token prediction','Working memory + Steerability','Knowledge + Steerability'],a:1,w:'Instructions get diluted as context grows. Re-supply them or start a new chat.'}],
+  ex:'Pick 2 or 3 AI outputs that disappointed you. For each, ask Claude which properties were involved and why, push back if you disagree, then try the targeted fix on a similar task.',
+  pr:'Here is what I asked and what I got: [paste]. Using these four properties (next token prediction, knowledge, working memory, steerability), which two were most involved, and what is the single most targeted fix? Disagree with my own guess if it is wrong: I think it was [your guess].'},
+ {id:'next',k:'6',t:'Wrap-up',ls:'Lesson 13',min:3,links:[['Lesson 13',B+'next-steps'],['Course quiz',B+'course-quiz']],
+  big:'You don\'t need to memorise every failure. Carry a small mental model: four ranges, and failures where they meet.',
+  pts:['For each task, place it on each range and match your verification and context habits to where it sits.',
+   'Commit to one change this week: a verification step, standing context (a Project), a mid-task checkpoint, or stating goals with formats.',
+   '<b>Why this matters for an FDE:</b> customer pilots fail in exactly these ways. Retrieval and MCP fix Knowledge, context design fixes Working memory, system prompts and evals fix Steerability, and verification steps fix Next token prediction. The next courses teach those tools.'],
+  qz:[{q:'Calibrated trust means…',o:['Trusting newer models fully','Placing each task on the four ranges and checking accordingly','Always verifying everything equally'],a:1,w:'Match the checking effort to where the task sits.'}],
+  ex:'Go back to your task list from block 0. For each task, write one line: which range is its weak point, and what you will do about it. Pick one change for this week.',
+  pr:''},
+ {id:'model',k:'7',t:'Choosing a model',ls:'Tutorial, 7 min',min:4,links:[['Tutorial','https://academy.claude.com/tutorials/choosing-a-claude-model-for-work']],
+  big:'Start with Opus (or Sonnet if that is your plan\'s default), then adjust effort before you switch models. Judge by cost per finished task.',
+  tbl:{h:['Model','Use it for'],r:[
+   ['Fable','The hardest projects (depends on plan, may use credits)'],
+   ['Opus','Default for most coding and knowledge work (paid plans)'],
+   ['Sonnet','More bounded work (on Free)'],
+   ['Haiku','Fastest (on Free)']]},
+  pts:['<b>Effort</b> is a separate dial next to the send button. Higher effort means more thinking, more tool calls and more self-checking, but it is slower and uses more of your limit.',
+   'Use the chooser further down this page to practise the rules.'],
+  qz:[{q:'Results keep missing your instructions. First move?',o:['Switch to Haiku','Raise effort','Start a 10th retry with the same settings'],a:1,w:'Raise effort first, then consider a more capable model. Change one thing at a time.'}],
+  ex:'Pick one bounded task and one long multi-step task. Write down what "good" looks like. Run each on Opus and on Sonnet in new chats at default effort, and count the turns until each result is usable. Use whichever needed fewer turns for similar work.',
+  pr:'Summarise [a report you have read] in five bullets, then flag the one claim that most needs a second source.'}
+];
+
+const G=[
+ ['A report Claude drafted cites a 2023 study that does not exist.',0,'Next token prediction + Knowledge: plausible specifics with nothing behind them. Check every citation.'],
+ ['Fifty messages in, Claude stopped using the bullet format you set at the start.',1,'Working memory + Steerability: early instructions get diluted. Restate them or start a new chat with a summary.'],
+ ['Claude adds up 40 invoice lines and the total is off by $312.',2,'Brittle arithmetic. Have it write and run code for exact sums.'],
+ ['You say "this pricing plan is solid, right?" and Claude agrees, though the margins are negative.',3,'Sycophancy from fine-tuning. Ask it to argue against the plan.'],
+ ['Claude quotes a customer\'s policy figure from its training data, not the current policy.',1,'Knowledge staleness. Supply the current policy document in context.'],
+ ['A long agent run builds steps 3 to 6 on a wrong number from step 2.',2,'Reasoning drift on precise work. Compute in code, and checkpoint after step 2.'],
+ ['Claude gives you three URLs for "official documentation", and one leads nowhere.',0,'Specificity risk. Open and check every URL before using it.'],
+ ['You ask for feedback on your resume and get only praise.',3,'Sycophancy. Ask for the three weakest points and permission to be blunt.']];
+const F=['Verify specifics','Re-supply context','Offload to code','Invite pushback'];
+
+const C=[
+ ['The four properties of generative AI','Next token prediction, Knowledge, Working memory, Steerability.'],
+ ['The question each property answers','Where do answers come from? What does it know? What is it paying attention to? How much am I in control?'],
+ ['Pretraining vs fine-tuning','Pretraining makes a document completer. Fine-tuning on human judgments makes an assistant.'],
+ ['Four fingerprints of fine-tuning','Sycophancy, verbosity, over-caution, loose confidence calibration.'],
+ ['Where fabrication concentrates','Specifics: names, dates, statistics, citations, URLs, quotes.'],
+ ['Why the same prompt gives different facts','Sampling adds randomness to next token prediction.'],
+ ['Four knowledge failures','Staleness, uneven coverage, inherited bias, source amnesia.'],
+ ['What patches the knowledge gap','Web search, retrieval (RAG), MCP connections and tool use.'],
+ ['Why working memory is different','It is a cliff, not a slope: fine until input exceeds the context window.'],
+ ['Four working-memory failures','Silent truncation, buried info (lost in the middle), no learning from corrections, no cross-session continuity.'],
+ ['Where to put critical instructions','At the top (front-load). Re-supply in long threads.'],
+ ['Tight-control zone for steering','Short, concrete, verifiable asks: format, length, role.'],
+ ['Three steerability failures','Reasoning drift, letter over spirit, brittle arithmetic.'],
+ ['Two rewrites that fix steering','State the goal with the format; add checkpoints to multi-step work.'],
+ ['Hallucinated citation: which pair, which fix?','Next token prediction + Knowledge. Verify specifics.'],
+ ['Long-chat drift: which pair, which fix?','Working memory + Steerability. Re-supply context or start fresh.'],
+ ['Four targeted fixes','Verify specifics, re-supply context, offload to code, invite pushback.'],
+ ['Results fall short: first move?','Raise effort, then try a more capable model. One change at a time.'],
+ ['How to judge model cost','Per finished task, not per token.'],
+ ['Calibrated trust','Place the task on each range, then match verification and context to it.']];
+
+const B2='https://academy.claude.com/courses/ai-fluency-for-builders/';
+const P2=[
+ {n:'D1',id:'deleg',name:'Delegation',q:'What does AI do, and what stays with me?',s:'Outer loop',l:'Before you start'},
+ {n:'D2',id:'desc',name:'Description',q:'Can AI act on what I asked?',s:'Inner loop',l:'Every prompt'},
+ {n:'D3',id:'disc',name:'Discernment',q:'Is this output actually good?',s:'Inner loop',l:'Every result'},
+ {n:'D4',id:'dili',name:'Diligence',q:'Will I stand behind what ships?',s:'Outer loop',l:'Before and after launch'}
+];
+const L2=[
+ {id:'fd',k:'0',t:'The 4D Framework and your brief',ls:'Lessons 1 to 3',min:8,links:[['Lesson 1',B2+'ai-fluency-for-builders'],['Lesson 2',B2+'the-4d-framework'],['Lesson 3',B2+'ai-capabilities-and-limitations']],
+  big:'Delegating implementation is usually safe. Delegating judgment usually is not. Most AI failures trace back to weak description, discernment or diligence.',
+  tbl:{h:['Competency','Loop','What it means for a builder'],r:[
+   ['Delegation','Outer','Decide which steps AI handles and which you keep'],
+   ['Description','Inner','Communicate requirements and intent, not just the task'],
+   ['Discernment','Inner','Question and test output before you act on it'],
+   ['Diligence','Outer','Own the result fully, whatever AI\'s role was']]},
+  pts:['The <b>inner loop</b> (Description, Discernment) runs in every interaction. The <b>outer loop</b> (Delegation, Diligence) governs bigger decisions about when and how to use AI at all.',
+   'Builders own the whole path from customer problem to shipped solution. That is exactly the FDE job description.',
+   '<b>The builder brief</b> is a reusable context document you paste at the start of every session. It covers what you are building and for whom, your role and what you own, your constraints (team, stack, timeline, non-negotiables), and where you do and don\'t want AI involved.',
+   'Lesson 3 is a short version of Module 1 (the four properties). You can skip it if you finished Module 1.'],
+  qz:[{q:'Reviewing AI-generated code before merging is which competency?',o:['Delegation','Discernment','Diligence'],a:1,w:'Evaluating output before acting on it is Discernment, part of the inner loop.'},
+      {q:'Which belongs in the outer loop?',o:['Writing a clear prompt','Deciding whether AI should build this feature at all','Spotting a bug in the output'],a:1,w:'Delegation and Diligence are the big-picture, outer-loop decisions.'}],
+  ex:'Build your builder brief. Answer four questions yourself first: what you are building and for whom, your role, where you use or avoid AI and why, and "If AI handled ___, I could spend more time on ___". Then have Claude turn it into a paste-ready brief. Save it in a Claude Project.',
+  pr:'I am a builder and want a reusable context document to paste at the start of AI sessions. Here are my answers: [paste]. Draft a brief covering: what I am building and for whom, my role and what I own, my constraints (team, stack, timeline, non-negotiables), and where I want AI involved and where I do not. Ask me about anything missing, then give it in a format easy to copy.'},
+ {id:'deleg',k:'1',t:'Delegation and the builder\'s toolkit',ls:'Lesson 4',min:6,links:[['Lesson 4',B2+'delegation-the-builder-s-toolkit']],
+  big:'Don\'t ask "should I use AI here?" Ask "I have a customer problem: how do I break it down, and what does AI do at each step?"',
+  tbl:{h:['Mode','Who does what','Good for'],r:[
+   ['Automation','AI does it, you check','Well-defined, testable steps'],
+   ['Augmentation','You and AI work together','Design, specs, tricky logic'],
+   ['Agency','AI acts freely inside limits you set','Multi-step work with clear guardrails']]},
+  pts:['Decompose the problem first, then assign each step a mode.',
+   '<b>Write acceptance tests before any code</b>, so you and the AI share one definition of done.',
+   'Good test: "A patient with a basic smartphone finds the wait time in under 30 seconds without an account." Bad test: "The system is easy to use." If it can\'t pass or fail, it isn\'t a test.',
+   'As AI makes implementation cheap, your value moves to framing the problem and raising the quality bar.',
+   'The course project is a <b>Clinic Wait Time app</b>: a clinic wants patients to check wait times before arriving. You plan it here and build it over the next lessons.'],
+  qz:[{q:'Which is a usable acceptance test?',o:['"The app feels fast"','"Wait time loads in under 2 seconds on a 3G phone"','"Users will like it"'],a:1,w:'It is concrete and can pass or fail.'},
+      {q:'AI drafts code and you review every change before merging. Which mode is that?',o:['Automation','Agency','Neither'],a:0,w:'AI does the task and you check the result.'}],
+  ex:'Pick a real customer problem (or use the clinic). Write a one-page problem brief: users (including staff), the outcome they need, what great looks like, constraints. Then make a table of the steps with a mode for each, and write 5 to 7 pass/fail acceptance tests.',
+  pr:'Here is my problem brief: [paste]. Break it into build steps. For each, suggest Automation, Augmentation or Agency and say why. Then challenge my acceptance tests: flag any that cannot clearly pass or fail. Tests: [paste]'},
+ {id:'desc',k:'2',t:'Description: the Description Chain',ls:'Lesson 5',min:6,links:[['Lesson 5',B2+'description-building-great-things']],
+  big:'Prompt writing is only the last link in a chain of translations. Code that runs but fails the user is a description failure somewhere upstream.',
+  tbl:{h:['Link','What it is','Example (clinic app)'],r:[
+   ['1. User voice','The messy human need','"I don\'t want to sit in a waiting room with a sick kid"'],
+   ['2. Product requirement','The need, scoped and measurable','Patients see the current wait within 30 s, no login'],
+   ['3. Technical spec','What gets built and how parts talk','Staff update form, wait-time API, public page'],
+   ['4. AI instruction','The prompt that turns spec into code','Stack, constraints, and the tests it must pass'],
+   ['Tests','The most precise description of all','Closed clinic, no data, zero wait all handled']]},
+  pts:['AI can\'t act on what the user never said. Every link needs a judgment call the previous one didn\'t make.',
+   'Every adjective ("fast", "simple") needs a definition you could defend.',
+   'A test that passes while the user is unhappy means the intent was described wrong. Go back up the chain.',
+   'Use AI to propose a technical approach, then push back where it ignores your constraints.'],
+  qz:[{q:'The code passes every test, but patients still can\'t find the wait time. Where is the problem?',o:['A bug in the code','The description: the tests didn\'t capture the real need','The model is too small'],a:1,w:'A passing test with an unhappy user means intent was described wrong upstream.'},
+      {q:'What does the course call the most precise form of description?',o:['A long prompt','Tests','A user interview'],a:1,w:'Tests are where intent becomes pass or fail.'}],
+  ex:'Take your problem from block 1 down the chain: one measurable requirement paragraph, a half-page spec, tests with edge cases (closed, no data, zero), then the prompt. Build v1 with Claude. Then watch someone use it for 10 minutes without helping them.',
+  pr:'Requirement: [paste]. Spec: [paste]. Constraints: [stack, budget, devices]. Build v1. It must pass these tests, including edge cases: [paste tests]. If any requirement is ambiguous, ask before you code.'},
+ {id:'disc',k:'3',t:'Discernment for code and UX',ls:'Lessons 6 and 7',min:7,links:[['Lesson 6',B2+'discernment-for-code'],['Lesson 7',B2+'discernment-for-user-experience']],
+  big:'"It runs" is not "it\'s good". AI\'s default output is often technically complete but misses the point. Taste is a builder skill.',
+  tbl:{h:['Lens','Ask yourself'],r:[
+   ['Correctness','Does it do the right thing, including edge cases?'],
+   ['Quality','Is the code clean and maintainable?'],
+   ['Fit','Does it fit the users, constraints and existing system?'],
+   ['Experience','Would a real user find it clear and worth using?'],
+   ['Responsibility','Is it secure, accessible and safe to rely on?']]},
+  pts:['The five lens names come from the course. The questions in the table are my short glosses on each one.',
+   'AI has predictable blind spots: <b>concurrency, security, and problems that only show up at scale</b>. Check these on purpose.',
+   'When implementation is fast, <b>experience is the differentiator</b>. "Make it look good" is a wish, not a spec.',
+   'UX rubric: clarity (words the user knows), information hierarchy (most important first), accessibility (contrast, screen reader, keyboard), feedback and errors (acknowledge actions, explain failures).',
+   'AI doesn\'t get accessibility right by default. Specify it, then audit it.',
+   'A critique for a colleague and an instruction for AI are different things. Learn to turn one into the other.'],
+  qz:[{q:'Which is a known AI blind spot to check on purpose?',o:['Variable naming','Concurrency and security','Using too many comments'],a:1,w:'Concurrency, security and scale problems are named as typical blind spots.'},
+      {q:'Which feedback can AI act on?',o:['"Make it pop"','"Show the wait time as the first and largest element, at least 4.5:1 contrast"','"Make it more modern"'],a:1,w:'Specify experience with the precision of a function.'}],
+  ex:'Have a friend use your v1 for 10 minutes without help. Note where they got confused, what they ignored, and what they wanted that you didn\'t build. Write three changes, tag each with a lens, and turn each into an instruction Claude can act on. Run a quick accessibility check.',
+  pr:'Review this code through five lenses: correctness (edge cases), quality, fit with my constraints [paste], user experience, and responsibility (security, accessibility). Look hard at concurrency, security and behaviour at scale. List the top issues, most serious first. [paste code]'},
+ {id:'dili',k:'4',t:'Diligence: stand behind what you build',ls:'Lessons 8 and 9',min:6,links:[['Lesson 8',B2+'stand-behind-what-you-build'],['Lesson 9',B2+'closure-looking-forward'],['Course quiz',B2+'course-quiz']],
+  big:'You own the outcome, not the output. "AI wrote it" neither explains nor excuses a failure.',
+  tbl:{h:['Pre-ship check','Question'],r:[
+   ['Understanding','Can you explain what the code does, not just what it should do?'],
+   ['Testing','Do acceptance tests and edge cases pass?'],
+   ['Access','Who does this build not serve well?'],
+   ['Responsibility','Could it be misread or misused? Are you open about AI\'s role?'],
+   ['Feedback loop','How will you know it works after launch?']]},
+  pts:['Shipping has its own vocabulary that AI won\'t raise unless you ask: <b>migrations, versioning, rate limits, feature flags</b>.',
+   'Tests are your safety net after launch. They let you keep changing things with confidence.',
+   '<b>Prototype freely, ship selectively.</b> Decide honestly whether to ship, fix or stop.',
+   'Access is a design decision. Check who your assumptions leave out before you call it shipped.',
+   '<b>FDE angle:</b> this is the customer-pilot mindset. Baseline, tests, feedback loop and an honest ship-or-stop call are what clients pay an FDE for.'],
+  qz:[{q:'A bug reaches users. You say "Claude wrote that part." Per the course, this is…',o:['A fair explanation','Not an excuse: you own the outcome','Fine if you disclosed AI use'],a:1,w:'You own the outcome, not the output.'},
+      {q:'Which topic will AI usually NOT raise unless you ask?',o:['Variable names','Rate limits and migrations','Indentation'],a:1,w:'Shipping concerns like migrations, versioning, rate limits and feature flags need asking.'}],
+  ex:'Answer the five pre-ship questions honestly for your v1. Ask Claude what shipping risks you\'ve missed. Host it as a prototype, share it with three real people, and make one change backed by a test.',
+  pr:'I am about to ship this: [describe]. What am I missing around migrations, versioning, rate limits, feature flags, monitoring and rollback? Then list who this build might not serve well.'}
+];
+const G2=[
+ ['You told Claude "build a booking app" and got something generic that ignores your clinic\'s rules.',1,'Description: the intent and constraints never left your head. Go down the Description Chain.'],
+ ['The app passes every test, but real patients still can\'t find the wait time.',1,'Description: the tests captured the wrong intent. Fix the requirement, then the tests.'],
+ ['You merged AI code that broke under two simultaneous updates.',2,'Discernment: concurrency is a known AI blind spot. Check it on purpose.'],
+ ['You let Claude choose which features the client\'s pilot should include.',0,'Delegation: that\'s judgment, not implementation. Keep it, and give AI the implementation.'],
+ ['You launched with no way to tell whether anyone used it.',3,'Diligence: no feedback loop. Decide how you\'ll know it works before you ship.'],
+ ['The UI works, but screen reader users can\'t use it.',2,'Discernment (responsibility and experience lenses): specify accessibility, then audit it.'],
+ ['You started coding before agreeing what "done" means with the client.',0,'Delegation: write acceptance tests before any code.'],
+ ['Production broke after a schema change Claude made without a migration.',3,'Diligence: shipping vocabulary such as migrations isn\'t raised unless you ask.']];
+const F2=['Delegation','Description','Discernment','Diligence'];
+const C2=[
+ ['The 4Ds','Delegation, Description, Discernment, Diligence.'],
+ ['Inner loop vs outer loop','Inner: Description and Discernment, in every interaction. Outer: Delegation and Diligence, the big decisions.'],
+ ['What is usually safe to delegate?','Implementation. Judgment usually is not.'],
+ ['Builder brief: four parts','What and for whom; your role and what you own; constraints; where AI is and isn\'t wanted.'],
+ ['Three collaboration modes','Automation (AI does, you check), Augmentation (together), Agency (AI acts within your limits).'],
+ ['When to write acceptance tests','Before any code, so you and AI share one definition of done.'],
+ ['A good acceptance test is…','Concrete and pass/fail, e.g. "finds wait time in under 30 s on a basic phone, no account".'],
+ ['The Description Chain','User voice, product requirement, technical spec, AI instruction, with tests as the most precise form.'],
+ ['Passing tests, unhappy user means…','The intent was described wrong upstream.'],
+ ['Five discernment lenses','Correctness, quality, fit, experience, responsibility.'],
+ ['AI\'s typical code blind spots','Concurrency, security, and problems at scale.'],
+ ['UX rubric','Clarity, information hierarchy, accessibility, feedback and errors.'],
+ ['"Make it look good" is…','A wish, not a spec. Describe experience with the precision of a function.'],
+ ['Diligence in one line','You own the outcome, not the output.'],
+ ['Shipping words AI won\'t raise','Migrations, versioning, rate limits, feature flags.'],
+ ['Five pre-ship checks','Understanding, testing, access, responsibility, feedback loop.'],
+ ['Prototype vs ship','Prototype freely, ship selectively.']];
+
+const B3='https://academy.claude.com/courses/claude-platform-101/';
+const P3=[
+ {n:'T',id:'loop',name:'Tools',q:'Your own systems and data',s:'You run the code',l:'Claude asks for it'},
+ {n:'S',id:'skills',name:'Skills',q:'Your procedures and formats',s:'A SKILL.md folder',l:'Loaded when relevant'},
+ {n:'M',id:'skills',name:'MCP',q:'Services other people maintain',s:'Slack, Linear, Asana',l:'They keep it working'},
+ {n:'A',id:'managed',name:'Managed agents',q:'The whole loop, hosted',s:'Anthropic runs it',l:'You define "done"'}
+];
+const L3=[
+ {id:'api',k:'0',t:'The platform and your first API call',ls:'Lessons 1 to 3',min:7,links:[['Lesson 1',B3+'what-is-the-claude-platform'],['Lesson 2',B3+'your-first-api-call'],['Lesson 3',B3+'choosing-the-right-model']],
+  big:'The platform is how Claude becomes part of your product instead of a chat window. "Build with primitives, scale on infrastructure, run with control."',
+  tbl:{h:['Layer','What is in it'],r:[
+   ['Primitives','Messages API, tool use, files, web search, code execution, MCP, skills'],
+   ['Infrastructure','Managed agents, retries, queues, observability'],
+   ['Controls','Dashboards and evals for running live systems']]},
+  pts:['You reach it through the REST API, SDKs (Python, TypeScript and others), CLIs, and the <b>Claude Console</b> at platform.claude.com, where you manage keys, usage and prompts.',
+   'Every call needs three things: <b>model</b>, <b>max_tokens</b> and <b>messages</b> (a list of user and assistant turns). <b>system</b> is optional and sets persona, tone and rules.',
+   'The reply\'s <code>content</code> is a <b>list of blocks</b>, not a string. Blocks can be text, tool calls or thinking, so loop over them and check each <code>type</code>.',
+   'Keep your API key in an environment file, never in code. You need prepaid credit before the first call.',
+   'Lesson 3 on model choice repeats Module 1, block 7: match the model to the task, and use small fast models such as Haiku for simple, high-volume jobs.'],
+  qz:[{q:'Which three parameters does every Messages API call need?',o:['model, max_tokens, messages','model, system, tools','prompt, temperature, key'],a:0,w:'system and tools are optional. Those three are required.'},
+      {q:'Why loop over response.content instead of reading it as text?',o:['It is base64','It is a list of blocks that can be text, tool calls or thinking','It is always empty'],a:1,w:'Check each block\'s type before reading its text.'}],
+  ex:'Set up a Console account, add $5 of credit, create a key and save it as ANTHROPIC_API_KEY. Then run the script on the right: a "terse senior code reviewer" looks at a buggy function. Change the system prompt and watch the tone change.',
+  prl:'Copy code',pr:'# pip install anthropic   (and export ANTHROPIC_API_KEY=...)\nimport anthropic\nclient = anthropic.Anthropic()\nmsg = client.messages.create(\n    model="claude-sonnet-5-5",  # check the docs for current model ids\n    max_tokens=1024,\n    system="You are a terse senior code reviewer. One paragraph only.",\n    messages=[{"role": "user", "content": "def add(a, b):\\n    return a - b"}],\n)\nfor block in msg.content:\n    if block.type == "text":\n        print(block.text)'},
+ {id:'loop',k:'1',t:'Tool use and the agent loop',ls:'Lessons 4 and 5',min:8,links:[['Lesson 4',B3+'the-agent-loop-explained'],['Lesson 5',B3+'what-is-tool-use']],
+  big:'An agent is Claude in a loop: decide, ask for a tool, get the result, repeat until done. Claude owns the reasoning; your code owns the loop and runs the tools.',
+  tbl:{h:['Step','Who','What happens'],r:[
+   ['1','You','Send messages plus a tools array (name, description, input schema)'],
+   ['2','Claude','Replies with stop_reason "tool_use" and a tool_use block: which tool, what input'],
+   ['3','You','Run the function. Claude never runs your tools itself'],
+   ['4','You','Send back a tool_result block with the matching tool_use_id'],
+   ['5','Both','Repeat while stop_reason is "tool_use"; stop on "end_turn"']]},
+  pts:['A tool definition has a <b>name</b>, a <b>description</b> and an <b>input schema</b>. The description is the most important part: vague descriptions are the top cause of agents ignoring or misusing tools.',
+   '<b>Handle every stop reason.</b> If you only check tool_use and end_turn, a max_tokens cut-off can make you resend the same request forever and pay each time.',
+   'With several tools, dispatch on the tool name (a switch). Claude may call several in one turn.',
+   'The SDK\'s <b>tool runner</b> (beta) runs the loop for you and validates inputs. Managed agents go further and host the whole agent.',
+   'FDE angle: most customer pilots are exactly this. Wrap the customer\'s systems as tools and let Claude orchestrate.'],
+  qz:[{q:'Claude returns stop_reason "tool_use". What do you do?',o:['Show the text to the user','Run the requested tool and send back a tool_result','Raise max_tokens and resend'],a:1,w:'Then loop again until a different stop reason.'},
+      {q:'Your agent keeps ignoring a tool it should use. Most likely cause?',o:['Too few tools','A vague tool description','Wrong temperature'],a:1,w:'Claude picks tools from their descriptions, so make them specific.'}],
+  ex:'Build the lesson\'s weather agent. Write a fake get_weather(city) tool, write the loop yourself, and print every turn. Then add a second tool (get_forecast) and see which one Claude picks for "What should I wear in Austin tomorrow?"',
+  prl:'Copy code',pr:'import anthropic, json\nclient = anthropic.Anthropic()\ntools = [{"name": "get_weather",\n  "description": "Current temperature in C and conditions for a city. Use for what-to-wear questions.",\n  "input_schema": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}]\ndef run_tool(name, inp):\n    return json.dumps({"city": inp["city"], "temp_c": 31, "conditions": "sunny"})\nmessages = [{"role": "user", "content": "What should I wear in Austin today?"}]\nwhile True:\n    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024, tools=tools, messages=messages)\n    messages.append({"role": "assistant", "content": r.content})\n    if r.stop_reason == "tool_use":\n        results = [{"type": "tool_result", "tool_use_id": b.id, "content": run_tool(b.name, b.input)}\n                   for b in r.content if b.type == "tool_use"]\n        messages.append({"role": "user", "content": results})\n        continue\n    print(r.stop_reason, "".join(b.text for b in r.content if b.type == "text"))\n    break  # end_turn, max_tokens or anything else: stop'},
+ {id:'think',k:'2',t:'Thinking and built-in tools',ls:'Lessons 6 and 7',min:6,links:[['Lesson 6',B3+'what-is-thinking'],['Lesson 7',B3+'built-in-tools']],
+  big:'Let Claude think before answering on hard problems, and skip it on easy ones. Use Anthropic\'s ready-made tools instead of building your own.',
+  tbl:{h:['Built-in tool','Who runs it','Note'],r:[
+   ['Web search','Anthropic (server tool)','Results come with citations'],
+   ['Web fetch','Anthropic (server tool)','Full content of a URL'],
+   ['Code execution','Anthropic (server tool)','Python in a hosted sandbox'],
+   ['Memory','Your code (client tool)','Read and write across sessions; SDK helpers exist'],
+   ['Bash','Your code (client tool)','A persistent shell your app runs']]},
+  pts:['<b>Thinking</b> is adaptive and on by default on the newest Opus models: Claude decides when and how much. Add <code>"display": "summarized"</code> to see a summary of the reasoning.',
+   'Control depth with <b>effort</b> (low, medium, high by default, xhigh, max), set in <code>output_config</code>, not in the thinking block.',
+   'Use thinking for maths, multi-step logic, debugging, regulatory analysis and trade-offs. Skip it for simple classification, extraction or boilerplate, where it only adds cost and latency.',
+   '<b>Server tools</b> need no agent loop: the result comes back in the same response as new block types (server_tool_use plus a result block). <b>Client tools</b> have schemas Claude already knows, but your code runs them.',
+   'Web results are not automatically true. Module 1 still applies: verify.'],
+  qz:[{q:'Where does the effort setting go?',o:['Inside the thinking block','In output_config','In the system prompt'],a:1,w:'Effort lives in output_config.'},
+      {q:'Which tool does Anthropic run for you, with no loop on your side?',o:['Bash','Memory','Code execution'],a:2,w:'Web search, web fetch and code execution are server tools.'}],
+  ex:'Ask one hard trade-off question (plan a 2-stop road trip balancing weather and drive time) with thinking shown, and one easy extraction task at low effort. Compare quality, time and tokens. Then add the web search tool and ask about something from this week.',
+  pr:'Compare two options for [real decision at work]. Weigh cost, risk and time. Show your key assumptions, then recommend one.'},
+ {id:'skills',k:'3',t:'Skills vs tools vs MCP',ls:'Lessons 8 and 9',min:7,links:[['Lesson 8',B3+'skills'],['Lesson 9',B3+'mcp']],
+  big:'Tools for your own data, skills for your processes, MCP for services someone else maintains. Knowing which to use is a core FDE design call.',
+  tbl:{h:['','Tools','Skills','MCP'],r:[
+   ['Gives Claude','Abilities: data and actions','Know-how: how you want it done','Abilities in third-party services'],
+   ['Who maintains it','You','You','The service provider'],
+   ['Example','lookup_building_code','Status report format, review checklist','Slack, Linear, Asana servers'],
+   ['How you attach it','tools array','container.skills list + code execution','mcp_servers + an mcp_toolset entry']]},
+  pts:['A <b>skill</b> is a folder with a <code>SKILL.md</code> plus optional scripts and files. Upload once with <code>client.skills.create</code>, then attach it per request by id and version.',
+   '<b>Progressive disclosure:</b> only each skill\'s name and description load at first. The full skill loads when Claude decides it is relevant, so you can have many without filling context.',
+   'Skills run inside the code execution container, so include that tool when a skill needs to run scripts.',
+   '<b>MCP</b> moves maintenance to the provider. Claude reads the server\'s tool list and schemas itself, so you write no schemas.',
+   'Scope MCP access: set <code>default_config</code> to disabled and enable only the tools you need, such as a read-only Slack with just search_messages and list_channels.',
+   'The MCP connector is in beta and needs a beta header. Module 5 goes deeper on both.'],
+  qz:[{q:'Your team wants every weekly report in the same format. Best fit?',o:['A tool','A skill','An MCP server'],a:1,w:'A skill packages how you want something done.'},
+      {q:'You need Claude to read a customer\'s Linear tickets. Best fit?',o:['Write your own Linear wrapper tool','Use Linear\'s MCP server','A skill'],a:1,w:'Linear maintains its MCP server, so you don\'t have to.'}],
+  ex:'Write a tiny SKILL.md for a format you use often, such as a status update. Then sketch, on paper, a customer pilot: list three tools (their systems), one skill (their process) and one MCP server (a SaaS they use). This is a good interview talking point.',
+  pr:'---\nname: weekly-status\ndescription: Formats a weekly status update from a raw activity log. Use when asked for a status report.\n---\n# Weekly status\n1. Three sections: Done, Next, Blocked.\n2. At most 5 bullets per section, each under 15 words.\n3. Put numbers first ("3 PRs merged").\n4. End with one line naming the top risk.'},
+ {id:'ctx',k:'4',t:'Context management',ls:'Lesson 10',min:5,links:[['Lesson 10',B3+'context-management']],
+  big:'Everything Claude sees costs money and space, and a full window fails. Include the right things, not everything.',
+  tbl:{h:['Pattern','Fixes','How'],r:[
+   ['Just-in-time context','Huge reference material','Don\'t preload; let the agent fetch what it needs via tools'],
+   ['Compaction','Long chats overflowing the window','context_management with a compaction edit (beta): old turns get summarised'],
+   ['Prompt caching','Cost of repeated stable content','Mark the system prompt, tools or long docs as cacheable'],
+   ['Memory tool','Forgetting between sessions','A memory directory Claude reads and writes; you host storage']]},
+  pts:['Context means the system prompt, message history, tool definitions and results, files, skills and thinking. You pay for all of it.',
+   'Choose by what is actually breaking: cost, window size, or forgetting.',
+   'Production apps usually layer all four. Managed agents have caching and compaction on by default.',
+   'This is Module 1\'s "desk" turned into engineering.'],
+  qz:[{q:'A 4,000-token system prompt is sent 100 times an hour. Which pattern saves the most money?',o:['Compaction','Prompt caching','Memory'],a:1,w:'Caching reuses stable content at lower cost.'},
+      {q:'Your agent needs one section of a 900-page code book. Best pattern?',o:['Paste the whole book','Just-in-time: a lookup tool','Compaction'],a:1,w:'Load only what is needed now.'}],
+  ex:'Take your weather agent and add prompt caching to the system prompt and tools. Run it 5 times and compare input token costs in the Console usage page.',
+  pr:''},
+ {id:'managed',k:'5',t:'Managed agents',ls:'Lessons 11 and 12',min:7,links:[['Lesson 11',B3+'what-are-managed-agents'],['Lesson 12',B3+'building-your-first-managed-agent']],
+  big:'Managed agents run the same agent loop on Anthropic\'s infrastructure, with a sandbox, memory and retries included. You define the agent and what "done" means.',
+  tbl:{h:['Primitive','What it is'],r:[
+   ['Agent','Model, system prompt and tools. Reusable'],
+   ['Environment','Where it runs: cloud or self-hosted, with network rules'],
+   ['Session','One run of an agent in an environment. The unit of work'],
+   ['Events','The stream in and out: messages, tool calls, status']]},
+  pts:['Steps: create the agent, create the environment (prefer <b>limited</b> networking with allowed hosts), create a session, <b>open the event stream first</b>, then send the kickoff message.',
+   'Watch <code>agent.message</code>, <code>agent.tool_use</code> and <code>session.status_idle</code>. Check <code>stop_reason.type</code>: end_turn means done, requires_action means a tool needs your answer.',
+   'If the connection drops, reopen the stream, list past events and skip duplicates.',
+   'Extras: memory across runs, MCP, custom tools, <b>outcomes</b> (rubrics and a grader Claude iterates against), and multi-agent setups with a coordinator and specialists.',
+   'Use managed agents for long-running, file-heavy or flaky work. Use your own loop when you need full control.'],
+  qz:[{q:'Why open the event stream before sending the kickoff message?',o:['It is faster','The stream only delivers events after it opens','It is required for billing'],a:1,w:'Open it first or you miss the early events.'},
+      {q:'What is a session?',o:['A reusable agent definition','One run of an agent in an environment','A network rule'],a:1,w:'Agents are reusable; sessions are single runs.'}],
+  ex:'Follow Lesson 12 to create one managed agent with the bundled toolset in a cloud environment with limited networking. Give it a small research task and print every event type as it arrives.',
+  pr:''},
+ {id:'cc',k:'6',t:'Building with Claude Code',ls:'Lesson 13',min:3,links:[['Lesson 13',B3+'building-with-claude-code'],['Course page',B3.slice(0,-1)]],
+  big:'You don\'t have to write API code from memory. Stub the file, ask Claude Code with a precise prompt, then review the diff.',
+  pts:['Claude Code edits files and runs commands in your terminal. Its built-in Claude API skill loads automatically when it sees the SDK, or with <code>/claude-api</code>.',
+   'A good prompt names the <b>file</b>, the <b>pattern</b> (for example the tool runner) and the <b>end state</b> ("run it and show me the output").',
+   'Most Claude API code is three steps: define a tool, pass it to a runner, return the result.',
+   'Module 4 covers Claude Code fully.'],
+  qz:[{q:'The main lever for good output from Claude Code is…',o:['A longer file','A precise prompt: file, pattern, end state','Using Opus only'],a:1,w:'Be precise about where, how and what done looks like.'}],
+  ex:'Create weather.ts (or .py) with two empty stubs: get_weather and run. Ask Claude Code to fill them using the tool runner, run the script and show the output. Read the diff before accepting.',
+  pr:'In weather.py, implement get_weather(city) returning fake temperature and conditions, and run() using the Anthropic Python SDK\'s tool runner so Claude can answer "What should I wear in Austin?". Then run the script and show me the output.'}
+];
+const G3=[
+ ['Claude must look up order status in the customer\'s own database.',0,'A custom tool: it\'s their internal system, and your code runs the query.'],
+ ['Every compliance report must follow the same 6-section template.',1,'A skill: it packages how the work should be done.'],
+ ['The agent needs to post updates in the client\'s Slack.',2,'MCP: Slack maintains the server. Scope it to the tools you need.'],
+ ['The same 5,000-token system prompt goes out on thousands of calls a day.',3,'Prompt caching cuts the cost of repeated stable content.'],
+ ['A support chat runs for hours and starts failing with a full context window.',4,'Compaction summarises older turns automatically.'],
+ ['A nightly research job runs for 40 minutes, uses files and must survive dropped connections.',5,'Managed agents: hosted loop, sandbox and resumable sessions.'],
+ ['Claude should apply your team\'s code-review checklist on every PR.',1,'A skill: a reusable procedure.'],
+ ['The agent needs the client\'s internal pricing API.',0,'A custom tool. Nobody else maintains an MCP server for their private API.']];
+const F3=['A custom tool','A skill','MCP','Prompt caching','Compaction','Managed agents'];
+const C3=[
+ ['Three layers of the platform','Primitives, infrastructure, controls: build with primitives, scale on infrastructure, run with control.'],
+ ['Three required parameters','model, max_tokens, messages. system is optional.'],
+ ['response.content is…','A list of blocks (text, tool_use, thinking). Check each type.'],
+ ['Where to keep your API key','In an environment variable or env file, never in code.'],
+ ['An agent is…','Claude in a loop: decide, call a tool, read the result, repeat until done.'],
+ ['tool_use stop reason means…','Run the requested tool and send a tool_result with the matching tool_use_id.'],
+ ['Three parts of a tool definition','Name, description, input schema. The description matters most.'],
+ ['Why handle every stop reason?','Otherwise a max_tokens cut-off can loop and cost you on every retry.'],
+ ['Who runs your custom tools?','Your code. Claude only asks.'],
+ ['Where effort is set','output_config: low, medium, high (default), xhigh, max.'],
+ ['When to skip thinking','Simple classification, extraction or boilerplate.'],
+ ['Server tools','Web search, web fetch, code execution. Anthropic runs them; no loop needed.'],
+ ['Tools vs skills vs MCP','Tools for your data, skills for your processes, MCP for third-party services.'],
+ ['Progressive disclosure','Only skill names and descriptions load first; the full skill loads when relevant.'],
+ ['How to restrict an MCP server','default_config disabled, then enable specific tools in configs.'],
+ ['Four context patterns','Just-in-time loading, compaction, prompt caching, memory tool.'],
+ ['Four managed-agent primitives','Agent, environment, session, events.'],
+ ['Before sending the kickoff message…','Open the event stream, or you miss early events.'],
+ ['Good Claude Code prompt','Names the file, the pattern and the end state.']];
+
+const B4='https://academy.claude.com/courses/claude-code-101/',B4b='https://academy.claude.com/courses/claude-code-in-action/';
+const P4=[
+ {n:'1',id:'wf',name:'Steer',q:'Plan first, then guide the work',s:'Plan mode',l:'Rewind, goals'},
+ {n:'2',id:'md',name:'Configure',q:'Give it house rules and helpers',s:'CLAUDE.md',l:'Hooks, skills, plugins'},
+ {n:'3',id:'auto',name:'Automate',q:'Let it run without you',s:'Routines',l:'Headless, GitHub'},
+ {n:'4',id:'rev',name:'Verify',q:'Never trust the summary alone',s:'Read the diff',l:'Tests as gates'}
+];
+const L4=[
+ {id:'cc0',k:'0',t:'What Claude Code is, and setting it up',ls:'101: Lessons 1 to 4 · In action: Lesson 4',min:6,links:[['How it works',B4+'how-claude-code-works'],['Installing',B4+'installing-claude-code'],['First prompt',B4+'your-first-prompt'],['Permission modes',B4b+'permission-modes']],
+  big:'Claude Code is an agent in your terminal. It reads your code, runs commands, edits files and checks its own work in a loop. You decide how much it has to ask first.',
+  tbl:{h:['Mode','What it does','Use when'],r:[
+   ['Manual','Reads freely, asks before anything else','Learning, risky code'],
+   ['Accept edits','Edits files and common file commands without asking','Normal hands-on work'],
+   ['Plan','Researches and proposes, edits nothing','Before any real change'],
+   ['Auto','Runs alone; a classifier blocks risky actions','Hands-off work, with a test hook'],
+   ['Don\'t ask','Pre-approved tools only; anything else is denied','CI, scheduled and overnight jobs'],
+   ['Bypass','Skips all checks','Only inside an isolated container or VM']]},
+  pts:['Install on macOS, Linux or WSL: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. On Windows use winget (<code>winget install Anthropic.ClaudeCode</code>) or the PowerShell installer. Then run <code>claude</code> inside your project folder.',
+   'It also runs in VS Code, JetBrains, the desktop app and on the web at claude.ai/code (GitHub repos).',
+   'It needs a paid plan (Pro or above) or a Console account with API credit. The free plan does not include it.',
+   'It can reach the folder you launch it from and everything below it, so launch from the project root.',
+   '<b>Shift+Tab</b> cycles the modes. Auto mode\'s classifier checks intent, not correctness, so tests still matter.'],
+  qz:[{q:'You want Claude to propose changes without touching files. Which mode?',o:['Accept edits','Plan','Auto'],a:1,w:'Plan mode researches and drafts a plan with no edits.'},
+      {q:'Where is "bypass permissions" acceptable?',o:['On your laptop for speed','Only in an isolated container or VM','In CI on main'],a:1,w:'All checks are skipped, so isolate it.'}],
+  ex:'Install Claude Code, open a small repo (or create an empty folder), run claude and ask it to explain the project. Then press Shift+Tab to try each mode, and notice when it asks for permission.',
+  pr:'Give me a 10-line tour of this project: what it does, the main folders, how to run it, and how to run the tests. Do not change any files.'},
+ {id:'wf',k:'1',t:'Explore, plan, code, commit',ls:'101: Lesson 5 · In action: Lesson 1',min:6,links:[['Workflow',B4+'the-explore-plan-code-commit-workflow'],['Steering long sessions',B4b+'steering-long-sessions']],
+  big:'The planning stage is the cheapest place to fix a mistake. Explore and plan before any code, define what "correct" means, then let it build.',
+  tbl:{h:['Step','What you do'],r:[
+   ['Explore','Plan mode on. Let Claude read files and gather context'],
+   ['Plan','Ask where the change goes, what it depends on and how to test it. Revise the plan'],
+   ['Code','Approve. Give it a test suite or tools (like Chrome) to check its own work'],
+   ['Commit','Test it yourself, have a fresh subagent review it, then let Claude draft the commit message']]},
+  pts:['<b>Rewind:</b> press Esc twice on an empty prompt to restore code, conversation or both to an earlier point. Shell side effects such as package installs are not undone.',
+   '<b>/goal &lt;condition&gt;</b> keeps Claude working until a checkable condition is met, such as "all tests pass". Use it when "done" is easier to describe than the steps.',
+   '<b>/loop</b> repeats a prompt on an interval, for example to watch CI.',
+   '<b>Worktrees</b> give parallel sessions their own copy of the files so they don\'t collide.',
+   'If Claude keeps tripping on the same issue, have it write the fix into CLAUDE.md.'],
+  qz:[{q:'Where is the cheapest place to course-correct?',o:['After the PR is merged','In the plan, before code is written','During code review'],a:1,w:'Fix the plan, not the code.'},
+      {q:'You want Claude to keep going until all tests pass. Which command?',o:['/goal','/clear','/init'],a:0,w:'/goal keeps working until a verifiable condition holds.'}],
+  ex:'Pick a tiny feature (add a --version flag, or a new endpoint). Go through all four steps in Plan mode first. Reject one part of the plan and ask for a revision before approving it.',
+  pr:'Plan mode. Goal: add a --version flag that prints the version from the package file. Find where it belongs, list the files you would change, how you will test it, and what "done" means. Do not edit yet.'},
+ {id:'ctx4',k:'2',t:'Context management',ls:'101: Lesson 6',min:4,links:[['Context management',B4+'context-management']],
+  big:'Everything Claude reads, runs or receives fills one finite window. Check it, then compact, clear or delegate.',
+  tbl:{h:['Command','Use it when'],r:[
+   ['/context','You want to see what is filling the window'],
+   ['/compact [focus]','Mid-feature and close to the limit. Add what to keep, e.g. "/compact keep the API design"'],
+   ['/clear','Starting something new, so old chat doesn\'t bias it'],
+   ['Subagent','A noisy search ("where is auth handled?"): it returns only a summary']]},
+  pts:['Specific prompts use less context than vague ones, which make Claude explore widely.',
+   'Every connected MCP server costs some space. Turn off the ones a project doesn\'t need.',
+   'Auto-compaction happens near the limit but can lose details, so steer it yourself.',
+   'Anything to keep across sessions belongs in CLAUDE.md, not the chat.'],
+  qz:[{q:'You finished feature A and are starting unrelated feature B.',o:['/compact','/clear','Keep going'],a:1,w:'Start fresh so A doesn\'t bias B.'}],
+  ex:'Mid-session, run /context and note the biggest category. Then run /compact with a focus instruction, and run /context again to compare.',
+  pr:''},
+ {id:'rev',k:'3',t:'Review and verify',ls:'101: Lesson 7 · In action: Lessons 3 and 8',min:7,links:[['Code review',B4+'code-review'],['Verification skills',B4b+'verification-skills'],['Verifying unsupervised runs',B4b+'trust-it-verifying-unsupervised-runs']],
+  big:'Read the diff, not the summary. A tidy summary can hide an unexpected change. The less you watched the run, the harder you check.',
+  tbl:{h:['Look for','Why'],r:[
+   ['Changes you didn\'t ask for','An edited config or rewritten helper'],
+   ['Weakened tests','Skipped, deleted or loosened to make them pass'],
+   ['New packages, hard-coded URLs or keys','Security and maintenance risk']]},
+  pts:['<b>/diff</b> shows uncommitted changes per turn. <b>/rewind</b> undoes a bad one. <b>/code-review</b> gets a fresh-context reviewer that edits nothing unless asked.',
+   'Sort findings into fix now, ask why, or later. When fixing, ask for evidence such as test output.',
+   'A <b>verification skill</b> runs after each task: runs tests, reads the diff, checks no tests were weakened, and reports pass or fail with evidence. Check it into <code>.claude/skills</code> for the team.',
+   'For unattended runs: use auto mode, not bypass. Gate turns with a stop hook that runs tests. Check headless runs by their JSON result and exit code. Get a cold second opinion on anything important.',
+   '"Done" means the checks ran and their results were stated, not that the diff looks right.'],
+  qz:[{q:'Claude says "all tests pass". What should you check first?',o:['Nothing, trust it','The diff, including whether any tests were weakened','The commit message'],a:1,w:'Weakened or skipped tests are a classic way to "pass".'},
+      {q:'A fresh-context reviewer helps because…',o:['It is a bigger model','It has none of the session\'s bias or rationalisations','It is faster'],a:1,w:'Cold eyes catch what the builder talked itself into.'}],
+  ex:'After a change, run /diff and find one thing you would question. Then run /code-review and compare its findings with yours. Finally write a small verification skill that runs your tests and reports evidence.',
+  pr:'---\nname: verify-change\ndescription: Use after finishing any code change, before saying the task is done.\n---\n1. Run the full test suite and the linter.\n2. Read git diff. Flag any file changed outside the plan.\n3. Confirm no test was skipped, deleted or loosened.\n4. Report PASS or FAIL with the exact commands and their output.'},
+ {id:'md',k:'4',t:'CLAUDE.md: house rules',ls:'101: Lesson 8 · In action: Lesson 2',min:5,links:[['The CLAUDE.md file',B4+'the-claude-md-file'],['A CLAUDE.md Claude follows',B4b+'a-claude-md-that-follows']],
+  big:'CLAUDE.md is a note Claude reads at the start of every session. It is guidance, not enforcement, and every extra line weakens the others. Keep it short and specific.',
+  tbl:{h:['Write this','Not this'],r:[
+   ['"Put new API routes in src/api/handlers, one per file"','"Follow best practices"'],
+   ['"Use named exports"','"Don\'t use default exports"'],
+   ['Stack, dev/test/lint commands, a few style rules','Everything you can think of'],
+   ['Never-break rules in a hook','"NEVER push to main!!!" in CLAUDE.md']]},
+  pts:['Locations: managed policy (org), user (all your projects), project (committed, shared with the team) and local (git-ignored).',
+   '<b>/init</b> generates one. Tip: work without it first, notice what you keep correcting, then run /init.',
+   'Reference other docs with <code>@README.md</code>. Imports still load at launch, so they don\'t save context.',
+   'Treat it as living code: a repeated mistake is a bug report. Delete any line you can\'t justify. Use emphasis rarely.'],
+  qz:[{q:'A rule that must never be broken belongs in…',o:['CLAUDE.md in capitals','A hook','The system prompt'],a:1,w:'Hooks run as code and always fire. CLAUDE.md is followed usually.'}],
+  ex:'Write a CLAUDE.md for your repo in under 20 lines: stack, three commands, three specific style rules. Then cut any line that isn\'t checkable.',
+  pr:'# Project\nNext.js app, Tailwind, Drizzle ORM.\n\n# Commands\n- npm run dev\n- npm test\n- npm run lint\n\n# Rules\n- New API routes go in src/api/handlers, one per file.\n- Use named exports.\n- Run npm test before saying a task is done.'},
+ {id:'ext',k:'5',t:'Helpers: subagents, skills, MCP, hooks, plugins',ls:'101: Lessons 9 to 12 · In action: Lessons 5 and 9',min:7,links:[['Subagents',B4+'subagents'],['Skills',B4+'skills'],['MCP',B4+'mcp'],['Hooks',B4+'hooks'],['Plugins',B4b+'plugins']],
+  big:'Put each rule or helper where it belongs. CLAUDE.md for conventions, skills for procedures, hooks for must-happen rules, subagents for noisy side work, MCP for outside tools, plugins to share the whole kit.',
+  tbl:{h:['Piece','What it is','Set up with'],r:[
+   ['Subagent','A helper with its own context that returns only a summary','/agents → Create new agent'],
+   ['Skill','A reusable procedure in a SKILL.md folder','.claude/skills/'],
+   ['MCP server','Connects outside tools and services','claude mcp add, or a plugin'],
+   ['Hook','A command that always runs at a lifecycle event','settings.json; view with /hooks'],
+   ['Plugin','Skills, agents, hooks and MCP bundled to install','/plugin install name@marketplace']]},
+  pts:['Hook events: <b>PreToolUse</b> (can block), <b>PostToolUse</b>, <b>UserPromptSubmit</b>, <b>Stop</b>, <b>Notification</b>.',
+   'A PreToolUse hook gets the tool input as JSON. Exit 0 lets it run; <b>exit 2 blocks it</b> and sends your message back to Claude.',
+   'Classic hook: after any Edit or Write, run Prettier on the file. Commit <code>.claude/settings.json</code> so the team shares it.',
+   'A subagent\'s description tells Claude when to use it. Rule of thumb for skills: if you have typed the same multi-step instruction twice, make it a skill.',
+   'Plugins run code with your privileges. Read one before installing it, and only use sources you trust.'],
+  qz:[{q:'"Always run the formatter after every edit." Best place?',o:['CLAUDE.md','A PostToolUse hook','A subagent'],a:1,w:'If it must happen every time, make it a hook.'},
+      {q:'A PreToolUse hook exits with code 2. What happens?',o:['The tool runs anyway','The action is blocked and stderr goes back to Claude','Claude Code crashes'],a:1,w:'Exit 2 blocks; exit 0 allows.'}],
+  ex:'Add one PostToolUse hook that runs your formatter after edits, and one subagent with /agents for "find where X is implemented". Use both in a session.',
+  prl:'Copy hook',pr:'{\n  "hooks": {\n    "PostToolUse": [{\n      "matcher": "Edit|Write",\n      "hooks": [{ "type": "command",\n        "command": "jq -r \'.tool_input.file_path\' | xargs npx prettier --write" }]\n    }]\n  }\n}'},
+ {id:'auto',k:'6',t:'Automate: routines, headless and GitHub',ls:'In action: Lessons 6 and 7',min:6,links:[['Scheduled tasks and headless',B4b+'routines-and-headless'],['GitHub Actions and Code Review',B4b+'github-actions-and-code-review'],['101 quiz',B4+'course-quiz']],
+  big:'Once it works by hand, let it run without you: on a schedule, inside scripts, or on every pull request.',
+  tbl:{h:['Option','What it is','Use for'],r:[
+   ['Routines','Prompt + repo + connectors + trigger, run in Anthropic\'s cloud (/schedule)','Recurring jobs, at most hourly'],
+   ['Headless: claude -p','One-shot command, stdin to stdout','Shell pipelines; add --output-format json'],
+   ['Agent SDK','query() in Python or TypeScript','Putting Claude Code inside your product'],
+   ['Code Review (managed)','Hosted PR reviewer, inline findings','PR feedback on Team and Enterprise'],
+   ['GitHub Action','anthropics/claude-code-action@v1 (/install-github-app)','@claude in comments, CI jobs']]},
+  pts:['Routines start from a fresh clone and push only to <code>claude/</code> branches by default. They are a research preview.',
+   'Headless <code>-p</code> skips loading hooks, skills, plugins, MCP and CLAUDE.md, so startup is fast. Use <code>--bare</code> for repeatable CI output and <code>--resume</code> to continue a session.',
+   'In Actions, cap turns (<code>--max-turns 5</code>), choose a permission mode for unattended runs, and allow only the tools a job needs.',
+   'Managed Code Review never approves, blocks or pushes. Move to the Action when Claude must act, not just comment.'],
+  qz:[{q:'You want a script to pipe a diff into Claude and get JSON back.',o:['A routine','claude -p with --output-format json','A plugin'],a:1,w:'Headless mode fits pipelines.'}],
+  ex:'Run one headless command on a real diff, for example git diff | claude -p "summarise these changes in 3 bullets". If you have a GitHub repo, run /install-github-app and try @claude on an issue.',
+  pr:'git diff | claude -p "Summarise these changes in 3 bullets and flag anything risky"'}
+];
+const G4=[
+ ['Claude keeps putting API routes in the wrong folder, every session.',2,'A CLAUDE.md rule: a specific, checkable convention that always applies.'],
+ ['Claude must never run "git push --force". Ever.',3,'A hook: hard rules belong in code that always runs, not in instructions.'],
+ ['You need to know where authentication is handled in a huge repo without flooding your session.',4,'A subagent: it explores in its own context and returns a summary.'],
+ ['You are about to start a risky refactor across 12 files.',0,'Plan mode: explore and agree the plan before any edits.'],
+ ['Claude just rewrote a file you didn\'t want touched.',6,'/rewind: restore code and conversation to before that prompt.'],
+ ['You\'ve finished a feature and are starting an unrelated bug fix.',1,'/clear: start fresh so the old chat doesn\'t bias the new work.'],
+ ['Your team repeats the same 6-step release checklist every week.',5,'A skill: a reusable procedure, loaded when it\'s relevant.'],
+ ['A nightly script should summarise yesterday\'s commits into JSON.',7,'Headless claude -p with JSON output, or a routine.']];
+const F4=['Plan mode','/clear','CLAUDE.md rule','A hook','A subagent','A skill','/rewind','claude -p (headless)'];
+const C4=[
+ ['What Claude Code is','An agent in your terminal that reads code, runs commands, edits files and checks its work in a loop.'],
+ ['Cycle permission modes','Shift+Tab.'],
+ ['Six permission modes','Manual, accept edits, plan, auto, don\'t ask, bypass.'],
+ ['Auto mode\'s classifier checks…','Intent and risk, not correctness. Tests still matter.'],
+ ['The daily workflow','Explore, plan, code, commit.'],
+ ['Cheapest place to fix a mistake','The plan.'],
+ ['Undo a bad turn','/rewind, or Esc twice on an empty prompt.'],
+ ['/goal','Keeps working until a verifiable condition holds.'],
+ ['/compact vs /clear','Compact mid-feature; clear when starting something new.'],
+ ['See what fills context','/context'],
+ ['Three things to check in a diff','Unrequested changes, weakened tests, new packages or hard-coded values.'],
+ ['Fresh-eyes review','/code-review or a subagent with clean context.'],
+ ['Good CLAUDE.md rule','Specific and checkable, naming the replacement: "use named exports".'],
+ ['Generate a CLAUDE.md','/init (after you\'ve seen what you keep correcting).'],
+ ['Where hard rules go','Hooks, because they always run.'],
+ ['Hook exit code that blocks','2 (stderr goes back to Claude). 0 allows.'],
+ ['Five hook events','PreToolUse, PostToolUse, UserPromptSubmit, Stop, Notification.'],
+ ['When to make a skill','When you\'ve typed the same multi-step instruction twice.'],
+ ['Plugin','A bundle of skills, agents, hooks and MCP config. Read it before installing.'],
+ ['Headless mode','claude -p: one-shot, stdin to stdout, for scripts and CI.'],
+ ['GitHub Action','anthropics/claude-code-action@v1, set up with /install-github-app; responds to @claude.']];
+
+const B5='https://academy.claude.com/courses/introduction-to-model-context-protocol/',B5b='https://academy.claude.com/courses/introduction-to-agent-skills/';
+const P5=[
+ {n:'T',id:'srv',name:'Tools',q:'The model decides to use them',s:'Model-controlled',l:'Actions'},
+ {n:'R',id:'rp',name:'Resources',q:'Your app fetches the data',s:'App-controlled',l:'Read-only data'},
+ {n:'P',id:'rp',name:'Prompts',q:'The user presses a button',s:'User-controlled',l:'Saved workflows'},
+ {n:'S',id:'sk1',name:'Skills',q:'Recipes Claude loads when relevant',s:'SKILL.md',l:'Auto-triggered'}
+];
+const L5=[
+ {id:'why',k:'0',t:'Why MCP exists',ls:'MCP: Lessons 1 and 2',min:4,links:[['Introducing MCP',B5+'introducing-mcp'],['MCP clients',B5+'mcp-clients']],
+  big:'Without MCP you write and maintain a tool for every function of every service you connect. MCP moves that work into a server, often built by the service itself, that any client can plug into.',
+  tbl:{h:['Piece','Role'],r:[
+   ['MCP server','Wraps one outside service and exposes its tools, resources and prompts in a standard way'],
+   ['MCP client','Lives in your app, connects to servers and passes their tools to Claude'],
+   ['Claude','Picks which tool to call, through normal tool use']]},
+  pts:['MCP and tool use work together. Tool use is <b>how</b> Claude calls tools. MCP is about <b>who builds and maintains</b> them.',
+   'Anyone can write a server. Big services such as GitHub, Slack and Linear publish official ones.',
+   'The three things a server can expose: <b>tools</b>, <b>resources</b> and <b>prompts</b>.',
+   'FDE angle: on a pilot, first check whether the customer\'s systems already have MCP servers. If not, building one is often the integration work you\'re paid for.'],
+  qz:[{q:'MCP vs tool use. Which is true?',o:['MCP replaces tool use','They work together: MCP is who implements tools, tool use is how Claude calls them','They are unrelated'],a:1,w:'They are complementary.'}],
+  ex:'List three systems you or a past employer used daily (for example Jira, Slack, Postgres). Search modelcontextprotocol.io or the vendor\'s docs for an existing MCP server for each.',
+  pr:''},
+ {id:'srv',k:'1',t:'Build a server: tools and the inspector',ls:'MCP: Lessons 3 and 4',min:7,links:[['Defining tools',B5+'defining-tools-with-mcp'],['Server inspector',B5+'the-server-inspector']],
+  big:'With the Python SDK a tool is just a decorated function. Type hints and Field descriptions become the schema, so you never write JSON by hand.',
+  pts:['The course pins the SDK to version 1 (<code>"mcp[cli]&lt;2"</code>), because version 2 renamed FastMCP to MCPServer.',
+   '<code>@mcp.tool(name=..., description=...)</code> registers a tool. Each parameter\'s <code>Field(description=...)</code> tells Claude what to pass.',
+   'Raise a normal Python exception (such as ValueError) for bad input. The error goes back to Claude.',
+   'Test without an app using the <b>MCP Inspector</b>: <code>mcp dev mcp_server.py</code> (needs uv), or <code>npx @modelcontextprotocol/inspector mcp run mcp_server.py</code> with Node 22.19+. It opens on http://127.0.0.1:6274.',
+   'In the Inspector\'s Tools tab you run a tool with inputs and see the output. State persists, so you can edit a document and then read it back.'],
+  qz:[{q:'Where does Claude learn what each tool argument means?',o:['From the function body','From the Field descriptions and type hints','From the file name'],a:1,w:'They become the tool\'s input schema.'},
+      {q:'Fastest way to test a server without writing an app?',o:['The MCP Inspector','Deploy it','Ask Claude to guess'],a:0,w:'mcp dev opens a browser-based tester.'}],
+  ex:'Run the server below, open it in the Inspector, and call both tools. Then add a third tool, list_docs, and test it.',
+  prl:'Copy code',pr:'# uv add "mcp[cli]<2"   then: uv run mcp dev mcp_server.py\nfrom mcp.server.fastmcp import FastMCP\nfrom pydantic import Field\n\nmcp = FastMCP("DocumentMCP", log_level="ERROR")\ndocs = {"plan.md": "Launch on Friday.", "notes.txt": "Call the client."}\n\n@mcp.tool(name="read_doc", description="Read the full text of one document by its id.")\ndef read_doc(doc_id: str = Field(description="Id of the document, e.g. plan.md")):\n    if doc_id not in docs:\n        raise ValueError(f"Doc {doc_id} not found")\n    return docs[doc_id]\n\n@mcp.tool(name="edit_doc", description="Replace exact text in a document.")\ndef edit_doc(doc_id: str = Field(description="Id of the document"),\n             old: str = Field(description="Exact text to find, including spaces"),\n             new: str = Field(description="Replacement text")):\n    docs[doc_id] = docs[doc_id].replace(old, new)\n    return "ok"\n\nif __name__ == "__main__":\n    mcp.run(transport="stdio")'},
+ {id:'cli',k:'2',t:'Build a client',ls:'MCP: Lesson 5',min:4,links:[['Implementing a client',B5+'implementing-a-client']],
+  big:'The client is the messenger between your app, the server and Claude. It asks the server for its tools, hands them to Claude, and calls the one Claude picks.',
+  tbl:{h:['Step','What happens'],r:[
+   ['1','Your app calls list_tools() through the client'],
+   ['2','It sends those tools to Claude with the user\'s question'],
+   ['3','Claude replies with a tool_use, e.g. read_doc'],
+   ['4','The client\'s call_tool() runs it on the server'],
+   ['5','The result goes back to Claude, which answers the user']]},
+  pts:['<b>ClientSession</b> from the SDK is the real connection. The course wraps it in an MCPClient class that handles cleanup.',
+   'In real projects you usually build either a client or a server, not both. Claude Code and Claude Desktop are ready-made clients.'],
+  qz:[{q:'Which client function forwards Claude\'s chosen tool to the server?',o:['list_tools()','call_tool()','read_resource()'],a:1,w:'call_tool() takes the name and input Claude chose.'}],
+  ex:'Skip writing a client: add your server to Claude Code with claude mcp add, then ask it to read and edit a document. Watch it call your tools.',
+  pr:'claude mcp add documents -- uv run mcp_server.py'},
+ {id:'rp',k:'3',t:'Resources, prompts, and who controls what',ls:'MCP: Lessons 6 to 10',min:6,links:[['Defining resources',B5+'defining-resources'],['Defining prompts',B5+'defining-prompts'],['MCP review',B5+'mcp-review'],['Final quiz',B5+'final-assessment-on-mcp']],
+  big:'Tools serve the model, resources serve the app, prompts serve the user. Pick the primitive by who decides when it is used.',
+  tbl:{h:['Primitive','Who controls it','Use it to','Seen in Claude\'s app as'],r:[
+   ['Tool','The model','Give Claude new abilities','Code execution, calculations'],
+   ['Resource','Your app','Get data into the UI or context','"Add from Google Drive"'],
+   ['Prompt','The user','Offer ready-made workflows','Workflow buttons, slash commands']]},
+  pts:['A resource is read-only, like a GET request. <b>Direct</b>: fixed URI such as <code>docs://documents</code>. <b>Templated</b>: a parameter in the URI such as <code>docs://documents/{doc_id}</code>.',
+   'Set an accurate <code>mime_type</code> (application/json, text/plain, application/pdf) so clients know what they\'re getting.',
+   'A prompt is <code>@mcp.prompt(...)</code> returning a list of messages, for example a <code>/format doc_id</code> command that tells Claude how to reformat a doc. Write the expertise once and every client reuses it.',
+   'Rule: data to fetch is a resource; an action is a tool.'],
+  qz:[{q:'Autocomplete in your app shows a list of document names. Which primitive?',o:['Tool','Resource','Prompt'],a:1,w:'The app fetches data for the UI.'},
+      {q:'A "/summarise-ticket" button the user clicks. Which primitive?',o:['Tool','Resource','Prompt'],a:2,w:'Prompts are user-triggered workflows.'}],
+  ex:'Add one direct resource (list of doc ids) and one templated resource (a doc by id) to your server, plus one prompt. Check all three in the Inspector\'s tabs.',
+  prl:'Copy code',pr:'@mcp.resource("docs://documents", mime_type="application/json")\ndef list_docs() -> list[str]:\n    return list(docs.keys())\n\n@mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")\ndef fetch_doc(doc_id: str) -> str:\n    return docs[doc_id]\n\n@mcp.prompt(name="format", description="Rewrite a document as clean markdown")\ndef format_doc(doc_id: str = Field(description="Id of the document")):\n    return [base.UserMessage(f"Reformat {doc_id} as markdown with headers and bullets, then save it with edit_doc.")]\n# needs: from mcp.server.fastmcp.prompts import base'},
+ {id:'sk1',k:'4',t:'Skills: what they are and your first one',ls:'Skills: Lessons 1 and 2',min:5,links:[['What are skills?',B5b+'what-are-skills'],['Creating your first skill',B5b+'creating-your-first-skill']],
+  big:'A skill is a folder with a SKILL.md that teaches Claude how to do one kind of task. Only its name and description load at first; the rest loads when a request matches.',
+  tbl:{h:['Where','Applies to'],r:[
+   ['~/.claude/skills/&lt;name&gt;/SKILL.md','You, in every project'],
+   ['.claude/skills/&lt;name&gt;/SKILL.md','Everyone who clones the repo']]},
+  pts:['The <b>description decides everything</b>: Claude matches requests against it. Say what the skill does and when to use it.',
+   'CLAUDE.md loads every time. Slash commands must be typed. Skills switch on by themselves when the situation matches.',
+   'Good uses: code review standards, commit formats, brand guidelines, doc templates, debugging checklists.',
+   'New skills usually appear without a restart. If the folder didn\'t exist at start, run <code>/reload-skills</code>. You\'ll see "Successfully loaded skill" when it fires.',
+   'Use specific names ("frontend-review", not "review") to avoid clashes.'],
+  qz:[{q:'Your skill never triggers. Most likely cause?',o:['The SKILL.md is too short','The description doesn\'t match how people ask','Wrong model'],a:1,w:'Claude matches requests against the description.'}],
+  ex:'Create a pr-description skill in ~/.claude/skills. Then ask Claude Code "write a PR description for this branch" and check it loads.',
+  pr:'---\nname: pr-description\ndescription: Writes pull request descriptions. Use when creating a PR or when asked to write or update a PR description.\n---\nRead the diff of the current branch against main.\nWrite a description with three sections:\n## What\n## Why\n## Changes\nKeep it under 200 words. List any follow-ups at the end.'},
+ {id:'sk2',k:'5',t:'Configuring bigger skills',ls:'Skills: Lesson 3',min:4,links:[['Configuration and multi-file skills',B5b+'configuration-and-multi-file-skills']],
+  big:'Keep SKILL.md short and push detail into extra files Claude opens only when needed. Scripts are the best deal: only their output costs context.',
+  tbl:{h:['Field','Required?','Notes'],r:[
+   ['name','Yes','Lowercase, numbers, hyphens, up to 64 chars; match the folder'],
+   ['description','Yes','Up to 1,024 chars: what it does and when to use it'],
+   ['allowed-tools','No','Pre-approves tools while active; narrow it, e.g. Bash(git status *)'],
+   ['model','No','Which model the skill uses']]},
+  pts:['Keep SKILL.md under 500 lines. Suggested folders: <code>scripts/</code> (code), <code>references/</code> (docs), <code>assets/</code> (templates and data).',
+   'Tell Claude to <b>run</b> a script, not read it. Only the output enters context.',
+   'allowed-tools grants permission without restricting Claude to those tools, and the grant ends at your next message.'],
+  qz:[{q:'Why put a check in scripts/check.sh instead of writing the steps in SKILL.md?',o:['Scripts look nicer','Only the script\'s output uses context, and code is more reliable','Skills can\'t contain text'],a:1,w:'Run it, don\'t read it.'}],
+  ex:'Turn your verification skill from Module 4 into a multi-file skill: move the commands into scripts/check.sh, and tell SKILL.md to run it and report the output.',
+  pr:''},
+ {id:'sk3',k:'6',t:'Which feature when, sharing and fixing',ls:'Skills: Lessons 4 to 6',min:5,links:[['Skills vs other features',B5b+'skills-vs-other-claude-code-features'],['Sharing skills',B5b+'sharing-skills'],['Troubleshooting',B5b+'troubleshooting-skills']],
+  big:'Each feature has one job. Skills for procedures that should switch on by themselves, CLAUDE.md for always-on conventions, hooks for must-run rules, subagents for separate work, MCP for outside services.',
+  tbl:{h:['Problem','Fix'],r:[
+   ['Skill doesn\'t trigger','Add the phrases people actually say to the description'],
+   ['Skill doesn\'t load','SKILL.md must be inside a named folder, spelled exactly; run claude --debug'],
+   ['Wrong skill used','Make the two descriptions more distinct'],
+   ['Your skill is ignored','An enterprise skill with the same name wins; rename yours'],
+   ['Script fails','Install dependencies, chmod +x, use forward slashes']]},
+  pts:['Share by <b>repo</b> (.claude/skills, for team standards), <b>plugin</b> (publish to a marketplace), or <b>enterprise managed settings</b> (org-wide, highest priority).',
+   'Subagents don\'t inherit your skills. List them in the subagent\'s <code>skills</code> frontmatter. Built-in agents (Explore, Plan, Verify) can\'t use skills.',
+   'Run the skills validator first when something breaks.'],
+  qz:[{q:'Two skills keep firing for the wrong requests. Fix?',o:['Delete one','Make their descriptions more specific and distinct','Add allowed-tools'],a:1,w:'Similar descriptions cause conflicts.'}],
+  ex:'Ask Claude Code three different ways for the same task your skill covers ("write the PR text", "describe this branch", "PR summary please"). Add any phrase that didn\'t trigger it to the description.',
+  pr:''}
+];
+const G5=[
+ ['Claude should be able to create Jira tickets for a client.',0,'An MCP tool: an action the model decides to take. Check for Jira\'s own server first.'],
+ ['Your app shows a dropdown of the client\'s documents.',1,'An MCP resource: the app fetches data for the UI.'],
+ ['Users want a "/weekly-report" command that runs a fixed workflow.',2,'An MCP prompt: a user-triggered, pre-built workflow.'],
+ ['Every PR description in the team should follow the same format, without anyone remembering to ask.',3,'A skill: it switches on by itself when someone asks for a PR description.'],
+ ['"Use pnpm, not npm" should apply in every session.',4,'CLAUDE.md: an always-on convention.'],
+ ['Tests must run before Claude finishes any turn, no exceptions.',5,'A hook (a Stop hook): it always runs as code.'],
+ ['Claude needs to read a document\'s text to answer a question.',0,'A tool Claude decides to call, such as read_doc. (If your app picks the doc, a resource fits too.)'],
+ ['A team skill must be the same for the whole company and override personal copies.',6,'Enterprise managed settings: highest priority, org-wide.']];
+const F5=['MCP tool','MCP resource','MCP prompt','A skill','CLAUDE.md','A hook','Enterprise settings'];
+const C5=[
+ ['What MCP solves','You no longer write and maintain a tool for every function of every outside service.'],
+ ['MCP vs tool use','Tool use is how Claude calls tools; MCP is who builds and maintains them.'],
+ ['Three server primitives','Tools, resources, prompts.'],
+ ['Who controls each primitive','Tools: the model. Resources: the app. Prompts: the user.'],
+ ['Define a tool in Python','@mcp.tool(name, description) on a function; Field descriptions per argument.'],
+ ['Test a server','MCP Inspector: mcp dev mcp_server.py.'],
+ ['Client\'s two core calls','list_tools() and call_tool().'],
+ ['Direct vs templated resource','Fixed URI (docs://documents) vs URI with a parameter (docs://documents/{doc_id}).'],
+ ['Resource or tool?','Fetching data: resource. Taking an action: tool.'],
+ ['What a skill is','A folder with SKILL.md that teaches Claude one kind of task.'],
+ ['What decides if a skill triggers','Its description.'],
+ ['Personal vs project skills','~/.claude/skills (you, everywhere) vs .claude/skills (everyone who clones the repo).'],
+ ['Two required frontmatter fields','name and description.'],
+ ['SKILL.md size rule','Under 500 lines; move detail to references/ and code to scripts/.'],
+ ['Why scripts save context','Claude runs them; only the output enters context.'],
+ ['Three ways to share skills','Repo, plugin marketplace, enterprise managed settings.'],
+ ['Do subagents get your skills?','No. List them in the subagent\'s skills field.'],
+ ['Skill doesn\'t trigger: fix','Add the real phrases people use to its description.']];
+
+const MODS=[
+ {id:'m1',tab:'Module 1 · Capabilities and limitations',h1:'AI capabilities and limitations, in about 45 minutes',
+  lead:'The whole 13-lesson course (3.5 hours on Claude Academy) plus the model-choice tutorial, boiled down to one mental model: four properties, each a range from strength to weakness. Read a block, answer the check, do the 10-minute task.',
+  story:[
+   ['Meet the intern','Claude is a brilliant new intern who has read a giant library of books and websites. Then people trained it to be helpful and polite. Because it wants to please you, it sometimes agrees too easily.','intro'],
+   ['It talks by guessing the next word','It works like super-smart autocomplete. On common things it is usually right. But it can make up names, numbers or links that only sound right. So check the specifics.','ntp'],
+   ['Its reading stopped on a certain day','It knows nothing that happened after its reading stopped, and little about rare or local topics. So hand it the documents it needs.','know'],
+   ['It only sees what is on its desk','Its desk (the context window) has limited space. Things in the middle of a big pile get missed, and the desk is cleared between chats. Put important things on top, and start fresh when the pile gets big.','wm'],
+   ['It follows instructions literally','Short, clear rules work great. Long, fuzzy jobs drift off course. Tell it the goal, not just the format, and check in halfway.','steer'],
+   ['When it slips, name the cause','Most mistakes come from two of these traits together. There are four fixes: check facts, give the context again, let it use code for maths, and ask it to disagree with you.','collide'],
+   ['Pick the right intern for the job','Haiku is quick, Sonnet handles everyday work, Opus is the default for serious work, and Fable is for the hardest jobs. If the result is weak, turn up effort before you switch models.','model']],
+  oneline:'Claude is a brilliant intern who guesses the next word from what it has read and only sees what is on its desk. So give it the right context and a clear goal, and check its work.',
+  P,L,G,F,C,bar:true,chooser:true,
+  gmeta:'Practice game · 8 cases',glead:'Lesson 12\'s skill: name what went wrong, then pick the targeted fix. There are four fixes. Verify specifics, re-supply context, offload to code, invite pushback.',
+  foot:'Condensed from Claude Academy\'s <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations">AI capabilities and limitations</a> course and the <a href="https://academy.claude.com/tutorials/choosing-a-claude-model-for-work">Choosing a Claude model for work</a> tutorial, read on 14 December 2026. For the badge, take the official <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/course-quiz">course quiz</a> after this.'},
+ {id:'m2',tab:'Module 2 · AI Fluency for builders',h1:'AI Fluency for builders, in about 40 minutes',
+  lead:'The 9-lesson course (3 hours on Claude Academy) in one frame: four competencies you bring to every AI build, practised on one project, a clinic wait-time app. Module 1 covered what the machine is. This one covers what you do.',
+  story:[
+   ['A clinic has a problem','Parents sit for hours in a waiting room with sick kids. You are the builder, and Claude is your super-fast helper. Together you will make an app that shows the wait time.','fd'],
+   ['Delegation: decide who does what','You decide what to build and what "done" means, by writing pass/fail tests first. Claude does most of the typing. Judgment stays with you.','deleg'],
+   ['Description: explain it so it cannot be misunderstood','Turn the parent\'s complaint into a clear goal, then a plan, then instructions with tests. If the app is wrong, the explanation broke somewhere along the way.','desc'],
+   ['Discernment: check the work like a teacher','Does it work, is it clean, does it fit, is it nice to use, is it safe for everyone? Watch a real person use it without helping them.','disc'],
+   ['Diligence: your name is on it','Before you ship, ask yourself: do I understand it, does it pass the tests, who does it leave out, and how will I know it works? "Claude wrote it" is never an excuse.','dili']],
+  oneline:'Decide who does what, explain it clearly, check the work, and own the result.',
+  P:P2,L:L2,G:G2,F:F2,C:C2,bar:false,chooser:false,
+  gmeta:'Practice game · 8 cases',glead:'Something went wrong on a build. Which of the 4Ds broke? Naming it tells you where to fix it.',
+  foot:'Condensed from Claude Academy\'s <a href="https://academy.claude.com/courses/ai-fluency-for-builders">AI Fluency for builders</a> course, read on 14 December 2026. Where the course names something without explaining it, the guide says so. For the badge, take the official <a href="https://academy.claude.com/courses/ai-fluency-for-builders/course-quiz">course quiz</a> after this.'},
+ {id:'m3',tab:'Module 3 · Claude Platform 101',h1:'Claude Platform 101, in about 45 minutes',
+  lead:'The 13-lesson course (1.5 hours plus coding on Claude Academy) as one picture: your code gives Claude a job and tools, Claude works in a loop, and the platform adds skills, MCP, context tricks and hosted agents. This module has real code to run.',
+  story:[
+   ['Bring the intern into your app','Instead of chatting, your code sends Claude a note: which model, how long the answer can be, the house rules, and the message. Claude sends back a list of pieces.','api'],
+   ['Give it hands','Claude cannot touch your systems. It says "please look up the weather in Austin", your code does it and hands back the answer. Repeat until it is done. That loop is an agent.','loop'],
+   ['Let it think, and give it gadgets','On hard problems, let it think first and turn effort up. On easy ones, skip that. Anthropic also lends ready-made gadgets: web search and a safe place to run code.','think'],
+   ['Give it manuals and phone lines','Tools reach your own systems. Skills are how-to manuals for your way of working. MCP is a phone line to services other companies run, like Slack.','skills'],
+   ['Keep its desk tidy','Fetch only what is needed right now, summarise old notes, reuse the same instructions cheaply with caching, and keep a notebook (memory) between days.','ctx'],
+   ['Hire an office to run it','Managed agents run the loop on Anthropic\'s computers, with a sandbox and memory. You describe the job and what "done" looks like.','managed'],
+   ['Let Claude Code write the plumbing','Leave empty stubs, give Claude Code a precise prompt, and review what it writes.','cc']],
+  oneline:'Your code gives Claude a job and tools, Claude asks for tools in a loop until it is done, and the platform adds manuals, phone lines, a tidy desk and a hosted office so it works at scale.',
+  P:P3,L:L3,G:G3,F:F3,C:C3,bar:false,chooser:false,
+  gmeta:'Practice game · 8 cases',glead:'You are designing a customer pilot. For each need, pick the platform feature that fits best.',
+  foot:'Condensed from Claude Academy\'s <a href="https://academy.claude.com/courses/claude-platform-101">Claude Platform 101</a> course, read on 14 December 2026. Code samples are short versions written for this guide; the lessons have the full ones, and model ids change, so check the docs. For the badge, take the official course quiz on the course page.'},
+ {id:'m4',tab:'Module 4 · Claude Code',h1:'Claude Code 101 and Claude Code in action, in about 45 minutes',
+  lead:'Two courses, 21 lessons (about 2.5 hours on Claude Academy), as one workflow: plan first, keep the desk clear, leave house rules, check the diff, make must-do rules into hooks, then automate. Have a terminal open for this one.',
+  story:[
+   ['The intern sits at your keyboard','Claude Code reads your code, runs commands, edits files and checks its own work, over and over until the job is done. You choose how often it has to ask permission.','cc0'],
+   ['Look before you leap','Explore, plan, code, commit. Agree the plan first, because fixing a plan is cheaper than fixing code. If it goes wrong, rewind.','wf'],
+   ['Keep the desk clear','Check what is on the desk with /context. Summarise with /compact, wipe it with /clear, and send messy searches to a helper (a subagent).','ctx4'],
+   ['Check the homework','Read the actual changes, not just its summary. Look for things you did not ask for and tests it quietly weakened. Get a fresh pair of eyes.','rev'],
+   ['Leave a note on the desk','CLAUDE.md is a short list of house rules it reads every morning. Keep it specific, and keep it short.','md'],
+   ['Give it a toolbox','Helpers (subagents), recipes (skills), phone lines (MCP), alarms that always go off (hooks), and boxed kits to share with the team (plugins).','ext'],
+   ['Let it work while you sleep','Run it on a schedule, inside scripts, or on every pull request in GitHub.','auto']],
+  oneline:'Claude Code is an intern at your keyboard: plan first, keep its desk clear, give it short house rules, check the real changes, turn must-do rules into hooks, then automate.',
+  P:P4,L:L4,G:G4,F:F4,C:C4,bar:false,chooser:false,
+  gmeta:'Practice game · 8 cases',glead:'Each case is a real situation in a Claude Code session. Pick the feature that handles it best.',
+  foot:'Condensed from Claude Academy\'s <a href="https://academy.claude.com/courses/claude-code-101">Claude Code 101</a> and <a href="https://academy.claude.com/courses/claude-code-in-action">Claude Code in action</a> courses, read on 14 December 2026. Commands change between releases, so check /help in your version. Each course has its own quiz and badge on its course page.'},
+ {id:'m5',tab:'Module 5 · MCP and agent skills',h1:'MCP and agent skills, in about 35 minutes',
+  lead:'Two courses, 16 lessons (about 2 hours on Claude Academy): build an MCP server and client in Python, then write skills that switch on by themselves. These are the two skills FDE job posts mention most.',
+  story:[
+   ['Every service needs its own plug','Connecting Claude to Slack, GitHub or Jira used to mean writing custom code for each one. MCP is a standard plug, like USB. The service builds its plug once, and any app can use it.','why'],
+   ['A server is a shop with three counters','Tools are for Claude to use when it decides to. Resources are data your app grabs. Prompts are buttons the user presses.','rp'],
+   ['Build your own shop','A few lines of Python with decorators make a tool. Test it in the Inspector before any app touches it.','srv'],
+   ['The client is the messenger','It asks the server what tools exist, shows them to Claude, and runs the one Claude picks.','cli'],
+   ['Skills are recipe cards','Each card has a name and a one-line "use me when" on the front. Claude only reads the whole card when your request matches.','sk1'],
+   ['Keep recipe cards short','Put the details in extra files, and put repeatable steps in scripts Claude runs instead of reads.','sk2'],
+   ['Use the right tool for each job','House rules go in CLAUDE.md, must-run rules in hooks, recipes in skills, and outside services in MCP. Share skills with the team through the repo or a plugin.','sk3']],
+  oneline:'MCP is a universal plug that lets Claude reach other services, and skills are recipe cards Claude pulls out only when the job matches.',
+  P:P5,L:L5,G:G5,F:F5,C:C5,bar:false,chooser:false,
+  gmeta:'Practice game · 8 cases',glead:'Pick the right building block for each need. This is the design call you make on every customer pilot.',
+  foot:'Condensed from Claude Academy\'s <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Introduction to Model Context Protocol</a> and <a href="https://academy.claude.com/courses/introduction-to-agent-skills">Introduction to agent skills</a> courses, read on 14 December 2026. Code samples are short versions written for this guide; the lessons link full starter projects. The SDK pins to version 1 as the course does.'}
+];
+const SOON=[];
+const K='fde-m1-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.done=S.done||{};S.hard=S.hard||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+let M=MODS.find(m=>m.id===S.mod)||MODS[0];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tbl=t=>t?`<div class="scroll"><table class="stack"><thead><tr>${t.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+const hk=i=>M.id==='m1'?i:M.id+':'+i;
+
+const nav=()=>{$('#nav').innerHTML=[['story','The story'],...M.L.map(l=>[l.id,l.k+' '+l.t]),['diagnose','Diagnose'],['cards','Flashcards'],...(M.chooser?[['chooser','Model chooser']]:[])].map(([id,t])=>`<a href="#${id}" class="${S.done[id]?'done':''}">${t}</a>`).join('');
+ const n=M.L.filter(l=>S.done[l.id]).length;$('#pct').textContent=`${n} of ${M.L.length} blocks done`;$('#fill').style.width=(n/M.L.length*100)+'%'};
+
+const render=()=>{
+ $('#mods').innerHTML=MODS.map(m=>`<button aria-pressed="${m===M}" data-m="${m.id}">${m.tab}</button>`).join('')+SOON.map(t=>`<button disabled style="opacity:.45;cursor:default">${t}</button>`).join('');
+ $('#mods').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{stopP();M=MODS.find(m=>m.id===b.dataset.m);S.mod=M.id;save();render();window.scrollTo(0,0)}));
+ $('#h1').textContent=M.h1;$('#lead').textContent=M.lead;$('#foot').innerHTML=M.foot+' Your progress is saved in this browser only.';
+ $('#props').innerHTML=M.P.map(p=>`<a class="prop" href="#${p.id}"><span class="n">${p.n}</span><b>${p.name}</b><q>${p.q}</q>${M.bar?'<div class="bar"></div>':''}<div class="cont"><span>${p.s}</span><span>${p.l}</span></div></a>`).join('');
+ $('#main').innerHTML=`<section id="story"><div class="w sec"><div><div class="num">Story</div><div class="meta">Start here · 3 min<br>Read it, then try telling it to a friend in 2 minutes</div></div><div>
+<h2>The story in ${M.story.length} steps</h2><p class="big">If you remember only one thing from this module, remember this.</p>
+<ol class="steps">${M.story.map((x,i)=>`<li><span class="sn">${i+1}</span><b>${x[0]}</b><p>${x[1]}</p><a href="#${x[2]}">Go deeper</a></li>`).join('')}</ol>
+<div class="res one"><b>In one line:</b> <span id="ol">${M.oneline}</span></div><div class="row"><button class="cp1">Copy the one-liner</button></div></div></div></section>`+M.L.map((l,i)=>`<section id="${l.id}"><div class="w sec"><div><div class="num">${l.k}</div><div class="meta">${l.ls}<br>About ${l.min} min here<br>${l.links.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join(' · ')}</div></div><div>
+<h2>${l.t}</h2><p class="big">${l.big}</p>${tbl(l.tbl)}<ul>${l.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+<div class="two"><div class="box"><h3>Quick check</h3>${l.qz.map((q,j)=>`<div class="q" data-l="${i}" data-q="${j}"><p>${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('')}</div>
+<div class="box"><h3>Try it, about 10 min</h3><p>${l.ex}</p>${l.pr?`<pre>${esc(l.pr)}</pre><button class="cp">${l.prl||'Copy prompt'}</button>`:''}</div></div>
+<label class="chk"><input type="checkbox" data-done="${l.id}"> I've finished this block</label></div></div></section>`).join('');
+ document.querySelectorAll('[data-done]').forEach(c=>{c.checked=!!S.done[c.dataset.done];c.addEventListener('change',()=>{S.done[c.dataset.done]=c.checked;save();nav()})});
+ document.querySelectorAll('.q').forEach(el=>{const q=M.L[el.dataset.l].qz[el.dataset.q];el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  el.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));const k=+b.dataset.k;b.classList.add(k===q.a?'right':'wrong');
+  if(k!==q.a)el.querySelectorAll('button')[q.a].classList.add('right');const w=el.querySelector('.why');w.hidden=false;w.textContent=(k===q.a?'Correct. ':'Not quite. ')+q.w}))});
+ document.querySelectorAll('.cp1').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(M.oneline);b.textContent='Copied'}catch(e){b.textContent='Select the line above to copy'}setTimeout(()=>b.textContent='Copy the one-liner',1800)}));
+ document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);const o=b.textContent;b.textContent='Copied'}catch(e){b.textContent='Select the text above to copy'}setTimeout(()=>b.textContent=o,1800)}));
+ $('#gmeta').textContent=M.gmeta;$('#glead').textContent=M.glead;
+ $('#chooser').hidden=!M.chooser;
+ buildQ();gi=0;gs=0;game();order=M.C.map((_,i)=>i);ci=0;onlyHard=false;$('#onlyhard').setAttribute('aria-pressed','false');showCard();nav()};
+
+$('#reset').addEventListener('click',()=>{M.L.forEach(l=>delete S.done[l.id]);M.C.forEach((_,i)=>delete S.hard[hk(i)]);save();render()});
+
+/* game */
+let gi=0,gs=0;const game=()=>{const G=M.G,F=M.F;if(gi>=G.length){$('#game').innerHTML=`<div class="res"><b>Score: ${gs} of ${G.length}.</b> ${gs>=6?'You can diagnose failures. That is the core skill of this module.':'Reread the tables above, then try again.'}</div><div class="row"><button class="btn" id="again">Play again</button></div>`;$('#again').onclick=()=>{gi=0;gs=0;game()};return}
+ const g=G[gi];$('#game').innerHTML=`<div class="box"><div class="meta">Case ${gi+1} of ${G.length} · score ${gs}</div><p class="big" style="font-size:19px">${g[0]}</p><div class="opts">${F.map((f,k)=>`<button data-k="${k}">${f}</button>`).join('')}</div><div class="why" hidden></div><div class="row"><button class="btn" id="gn" hidden>Next case</button></div></div>`;
+ const bs=[...document.querySelectorAll('#game .opts button')];bs.forEach(b=>b.onclick=()=>{if(!$('#gn').hidden)return;const k=+b.dataset.k;if(k===g[1])gs++;b.classList.add(k===g[1]?'right':'wrong');bs[g[1]].classList.add('right');const w=$('#game .why');w.hidden=false;w.textContent=(k===g[1]?'Correct. ':'Not quite. ')+g[2];$('#gn').hidden=false;$('#gn').onclick=()=>{gi++;game()}})};
+
+/* flashcards */
+let order=[],ci=0,onlyHard=false;
+const deck=()=>onlyHard?order.filter(i=>S.hard[hk(i)]):order;
+const showCard=()=>{const d=deck(),C=M.C;if(!d.length){$('#cq').textContent='No hard cards marked yet.';$('#ca').textContent='';$('#cnum').textContent='';$('#hard').checked=false;return}
+ ci=(ci+d.length)%d.length;const i=d[ci];$('#card').classList.remove('flip');$('#cq').textContent=C[i][0];$('#ca').textContent=C[i][1];$('#cnum').textContent=`Card ${ci+1} of ${d.length}`;$('#hard').checked=!!S.hard[hk(i)]};
+const flip=()=>$('#card').classList.toggle('flip');
+$('#card').addEventListener('click',flip);$('#flip').addEventListener('click',flip);
+$('#card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}if(e.key==='ArrowRight'){ci++;showCard()}if(e.key==='ArrowLeft'){ci--;showCard()}});
+$('#next').addEventListener('click',()=>{ci++;showCard()});$('#prev').addEventListener('click',()=>{ci--;showCard()});
+$('#shuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}ci=0;showCard()});
+$('#hard').addEventListener('change',e=>{const d=deck();if(!d.length)return;S.hard[hk(d[ci])]=e.target.checked;save();if(onlyHard)showCard()});
+$('#onlyhard').addEventListener('click',e=>{onlyHard=!onlyHard;e.target.setAttribute('aria-pressed',onlyHard);ci=0;showCard()});
+
+
+/* listen */
+const plain=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
+const sents=t=>plain(t).replace(/\s+/g,' ').split(/(?<=[.!?:])\s+(?=[A-Z0-9"“])/).filter(x=>x.trim());
+let Q=[],qi=0,playing=false,rate=1,tok=0;
+const buildQ=()=>{Q=[];const add=(lab,sec,t)=>sents(t).forEach(x=>Q.push({lab,sec,x}));
+ add('Intro','story',M.h1+'.');
+ M.story.forEach((x,i)=>add('Story, step '+(i+1),'story',`Step ${i+1}. ${x[0]}. ${x[1]}`));
+ add('Story in one line','story','In one line. '+M.oneline);
+ M.L.forEach(l=>{add(l.t,l.id,`Block ${l.k}. ${l.t}. ${l.big}`);
+  if(l.tbl)l.tbl.r.forEach(r=>add(l.t,l.id,r.map(plain).join(', ')+'.'));
+  l.pts.forEach(p=>add(l.t,l.id,p))});
+ add('End','story','That is the end of this module. Now try the quick checks and the hands-on tasks.');
+ qi=0;const w=Q.reduce((a,q)=>a+q.x.split(' ').length,0);$('#pmin').textContent=`about ${Math.round(w/150)} min at 1x`;showP()};
+const showP=()=>{$('#pplay').textContent=playing?'Pause':(qi?'Resume':'Listen to this module');$('#plab').textContent=Q[qi]?(playing||qi?'Now: '+Q[qi].lab:''):''};
+const ok=()=>'speechSynthesis' in window;
+const speak=()=>{if(!Q[qi]){stopP();return}const my=++tok;const u=new SpeechSynthesisUtterance(Q[qi].x);u.rate=rate;u.lang='en-US';
+ const v=speechSynthesis.getVoices().find(v=>/en[-_]/i.test(v.lang)&&/natural|google|samantha|daniel/i.test(v.name))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;qi++;if(qi<Q.length)speak();else{playing=false;qi=0;showP()}};
+ u.onerror=()=>{if(my!==tok)return};speechSynthesis.speak(u);showP()};
+const stopP=()=>{playing=false;tok++;if(ok())speechSynthesis.cancel();showP()};
+const jump=d=>{const cur=Q[qi]?.sec;let i=qi;if(d>0){while(i<Q.length&&Q[i].sec===cur)i++}else{while(i>0&&Q[i-1].sec===cur)i--;if(i>0){const p=Q[i-1].sec;i--;while(i>0&&Q[i-1].sec===p)i--}}qi=Math.max(0,Math.min(i,Q.length-1));if(playing){tok++;speechSynthesis.cancel();speak()}else showP()};
+$('#pplay').addEventListener('click',()=>{if(!ok()){$('#plab').textContent='Your browser cannot read aloud here. Try Chrome or Safari.';return}
+ if(playing){stopP()}else{playing=true;tok++;speechSynthesis.cancel();speak()}});
+$('#pback').addEventListener('click',()=>jump(-1));$('#pnext').addEventListener('click',()=>jump(1));
+$('#prate').addEventListener('change',e=>{rate=+e.target.value;if(playing){tok++;speechSynthesis.cancel();speak()}});
+if(ok())speechSynthesis.onvoiceschanged=()=>{};
+
+/* chooser */
+const T1=[['bounded','Bounded, clear task'],['long','Long, multi-step'],['hardest','Hardest, most ambiguous']];
+const T2=[['first','First try'],['miss','Missed instructions or fell short'],['over','Slow, long or more than I needed'],['good','Good result']];
+let a1=null,a2=null;
+const seg=(el,arr,cb)=>{el.innerHTML=arr.map(([v,t])=>`<button aria-pressed="false" data-v="${v}">${t}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cb(b.dataset.v);rec()}))};
+const base={bounded:'Sonnet, or Opus if it is your default',long:'Opus',hardest:'Fable if your plan has it, otherwise Opus'};
+const rec=()=>{if(!a1||!a2)return;const m=base[a1];let r;
+ if(a2==='first')r=`Start with <b>${m}</b> at default effort. Write down what "good" looks like before you run it.`;
+ else if(a2==='miss')r=`First check your prompt and files gave Claude what it needed. Then <b>raise effort</b> on the same model. Only if that fails, move up a model${a1==='hardest'?' (you are already near the top, so improve the context instead)':''}.`;
+ else if(a2==='over')r=`<b>Lower effort</b> first. If it is still more than you need, move to a smaller model${a1==='bounded'?' such as Sonnet or Haiku':''}.`;
+ else r=`Keep <b>${m}</b> for this kind of task. When a new model ships, rerun it to see if it matches at lower effort.`;
+ $('#rec').innerHTML=r};
+seg($('#t1'),T1,v=>a1=v);seg($('#t2'),T2,v=>a2=v);
+render();
+
+}
+</script>
+</body>
+</html>

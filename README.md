@@ -21,6 +21,10 @@ Contact form submissions are stored in memory for local development (no database
 | `npm run build` | Production client build |
 | `npm run check` | TypeScript check |
 
+## Projects
+
+Homepage project rows are `builds` in `client/src/site/copy.ts`; each links to its story in `cases` (`/work/:slug`). Keep `client/src/site/agent.md` in step. `client/public/deploy-day.html` and `client/public/study-guide.html` are self-contained pages served as they are.
+
 ## /hi and the business card
 
 The printed business card's QR code opens `vishwanth.dev/hi?ref=card`, served by `client/src/site/hi-business.tsx`. Its main action is booking a free 15-min call (Calendly link in `client/src/site/copy.ts`). The numbered `/hi/:n` card pages from the earlier card concept still work (`client/src/site/hi.tsx`).

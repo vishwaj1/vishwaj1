@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Copy } from "lucide-react";
-import { doors, hookExpanded, hookShort, method, person, results, voices } from "./copy";
+import { builds, cases, doors, hookExpanded, hookShort, method, person, results, voices, type Story } from "./copy";
+import { Gallery } from "./gallery";
 import agentMarkdown from "./agent.md?raw";
 import { track } from "./hi-data";
 import { boxActive, boxSecondary, Closing, ContactButton, label, mono, sans, serif } from "./ui";
@@ -297,8 +298,42 @@ export default function Home() {
           {/* Projects */}
           <section id="projects" className="mt-14 scroll-mt-20 border-t border-[#2a2622] pt-8" aria-labelledby="projects-h">
             <h2 id="projects-h" className={label}>
-              things you can open
+              projects
             </h2>
+            {/* Projects with a full story */}
+            <div className="mt-4 divide-y divide-[#2a2622]">
+              {builds.map((build) => {
+                const shots = (cases[build.slug] as Story).images;
+                return (
+                  <article key={build.slug} className="grid gap-x-12 gap-y-6 py-8 first:pt-0 md:grid-cols-2">
+                    <div className="min-w-0">
+                      <p className={`${label} flex flex-wrap gap-x-3 gap-y-1`}>
+                        <span className="text-[#d4845a]">{build.name}</span>
+                        <span>{build.when}</span>
+                      </p>
+                      <p className="mt-3 text-[3.5rem] leading-none text-[#f6f1e7]" style={serif}>
+                        {build.stat}
+                      </p>
+                      <p className="mt-1 text-[15px] text-[#a39e93]">{build.unit}</p>
+                      <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#c9c2b5]">{build.line}</p>
+                      <FieldNote className="mt-4">{build.note}</FieldNote>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        <Link href={`/work/${build.slug}`} className={boxSecondary}>
+                          read the full story →
+                        </Link>
+                        {build.links?.map((link) => (
+                          <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={boxSecondary}>
+                            {link.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                    {shots && <Gallery images={shots} name={build.name} />}
+                  </article>
+                );
+              })}
+            </div>
+            <h3 className={`${label} mt-4 border-t border-[#2a2622] pt-8`}>earlier projects</h3>
             <div className="mt-5 grid gap-8 md:grid-cols-2">
               {doors.map((door) => (
                 <a

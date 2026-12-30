@@ -61,10 +61,10 @@ export const proofs = [
   },
   {
     org: "Polycom",
-    when: "2022 — 2024",
+    when: "2021 — 2023",
     role: "Workflow systems",
     stat: "35%",
-    unit: "faster pages",
+    unit: "faster reporting dashboards",
     line: "Scheduling, reporting, and structured records. A BERT classifier cut repetitive manual review by 22%.",
   },
 ];
