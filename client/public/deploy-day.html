@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Day</title>
+<meta name="claude:search" content="Deploy Day is a choice-based learning game where you play a new forward deployed engineer helping clients use AI well. In Level 1 you review an AI intern's drafts for a small bakery, spot made-up facts, missing context and out-of-date answers, and pick the right fix. Bright cobalt game housing with illustrated characters, XP, a client trust meter, a badge and a shareable completion card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#121633,#eef0ff);--soft:light-dark(#5a5f80,#a9aed6);
+--card:light-dark(#f3f4fb,#171d45);--line:light-dark(#dfe2f2,#2a3270);
+--co:#2443c9;--co2:light-dark(#1b33a0,#3a5cf0);--lem:#ffd23f;--bad:#ff5a4e;--paper:light-dark(#fffdf6,#1c2350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lem);outline-offset:2px}
+.go{background:var(--lem);color:#121633;font-weight:700;font-size:17px;padding:12px 26px}
+.go:hover{filter:brightness(1.05)}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+/* top bar */
+header{background:var(--co);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px;background:none;color:#fff;padding:4px 0}
+.stats{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px}
+.xp b{color:var(--lem);font-size:20px}
+.meter{display:flex;align-items:center;gap:8px}
+.bar{width:110px;height:12px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lem);transition:width .4s}
+/* hero */
+.hero{background:var(--co);color:#fff;padding-bottom:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#dfe5ff;font-size:17px}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* level path */
+.band{padding-block:clamp(28px,4vw,56px)}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.lv .n{font-weight:800;font-size:30px;color:var(--co2);line-height:1}
+.lv.open{border-color:var(--co);background:var(--co);color:#fff}
+.lv.open .n{color:var(--lem)}
+.lv.lock{opacity:.6;cursor:default}
+.lv small{font-size:13px;opacity:.85}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--lem);color:#121633;align-self:flex-start}
+/* briefing */
+.talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:18px}
+.talk svg{width:96px;height:96px}
+.bub{background:var(--card);border-radius:4px 18px 18px 18px;padding:14px 18px}
+.bub b.who{display:block;font-size:14px;color:var(--co2);margin-bottom:2px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 24px}
+.kind{border-radius:16px;padding:14px 16px;background:var(--card)}
+.kind h3{margin-bottom:4px;font-size:18px}
+.kind p{margin:0;font-size:15px;color:var(--soft)}
+.name{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 20px}
+.name input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:min(280px,100%)}
+/* case */
+.prog{display:flex;gap:6px;margin:0 0 18px}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.prog i.d{background:var(--co2)}.prog i.c{background:var(--lem)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--paper);border:2px solid var(--line);border-radius:6px 6px 18px 18px;padding:18px 20px;position:relative;box-shadow:0 8px 0 -2px var(--line)}
+.paper .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.paper .hd svg{width:52px;height:52px;flex:none}
+.paper .tx{font-size:16px;white-space:pre-line}
+.note{margin-top:12px;background:var(--card);border-left:4px solid var(--co2);border-radius:8px;padding:10px 14px;font-size:15px;white-space:pre-line}
+.note b{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.f{transition:background .3s}
+.shown .f{background:color-mix(in srgb,var(--lem) 70%,transparent);border-radius:4px;padding:0 3px;color:#121633}
+.panel{margin-top:22px;background:var(--card);border-radius:20px;padding:clamp(16px,3vw,24px)}
+.q{font-weight:700;font-size:19px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;padding:12px 16px;border-radius:14px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt b{display:block;font-size:17px}
+.opt span{font-size:14px;color:var(--soft)}
+.opt.right{border-color:var(--co2);background:var(--co);color:#fff}.opt.right span{color:#dfe5ff}
+.opt.wrong{border-color:var(--bad);text-decoration:line-through;text-decoration-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px 18px;background:var(--bg);border:2px solid var(--line)}
+.fb h3{margin-bottom:6px}
+.fb .ok{color:var(--co2)}.fb .no{color:var(--bad)}
+.fb .brk{margin-top:8px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--bad) 14%,transparent);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.hint{background:transparent;color:var(--co2);border:2px dashed var(--co2);font-size:15px}
+.hintbox{margin-top:12px;font-size:15px;padding:10px 14px;border-radius:10px;background:var(--bg);border:2px dashed var(--line)}
+/* end */
+.cert{background:var(--co);color:#fff;border-radius:24px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;max-width:760px}
+.cert svg{width:clamp(110px,18vw,160px);height:auto}
+.cert .big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.05;margin:4px 0 10px}
+.cert .who{font-size:20px;font-weight:700;color:var(--lem)}
+.cert .nums{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px}
+.cert .nums b{display:block;font-size:30px;color:var(--lem);line-height:1.1}
+@media(max-width:520px){.cert{grid-template-columns:minmax(0,1fr)}}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.take div{border-top:4px solid var(--co2);padding-top:10px}
+.take h3{font-size:18px}
+.take p{font-size:15px;color:var(--soft);margin:0}
+.recap{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.recap li{display:flex;gap:10px;align-items:baseline}
+.recap i{font-style:normal;font-weight:800;width:20px;flex:none}
+.links a{display:inline-block;margin:4px 12px 4px 0;font-weight:700;color:var(--co2)}
+footer{color:var(--soft);font-size:14px;padding-block:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <button class="logo" id="home" aria-label="Deploy Day home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="6" width="20" height="15" rx="3" fill="#ffd23f"/><rect x="9" y="3" width="8" height="5" rx="2" fill="none" stroke="#ffd23f" stroke-width="2.5"/><rect x="3" y="11" width="20" height="3" fill="#2443c9"/></svg>Deploy Day</button>
+  <div class="stats">
+    <span class="xp">XP <b id="xp">0</b></span>
+    <span class="meter">Client trust <span class="bar"><i id="trust" style="width:100%"></i></span></span>
+  </div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">Deploy Day is a fan-made study game. Clients and characters are fictional. For the official lessons, see the free Anthropic Academy courses linked at the end of each level.</div></footer>
+
+<script>
+{
+/* ---------- sprites ---------- */
+const SPR={
+rosa:`<svg viewBox="0 0 96 96" aria-label="Rosa the baker"><circle cx="48" cy="48" r="46" fill="#ffd23f"/><path d="M22 96c2-20 12-30 26-30s24 10 26 30z" fill="#ffffff"/><path d="M38 70h20v26H38z" fill="#ff5a4e"/><circle cx="48" cy="46" r="18" fill="#c98a5e"/><path d="M30 44c0-12 8-19 18-19s18 7 18 19c-4-6-10-8-18-8s-14 2-18 8z" fill="#3a2418"/><path d="M28 24c-4-10 6-16 12-12 2-8 14-8 16 0 6-4 16 2 12 12z" fill="#fff" stroke="#dfe2f2" stroke-width="2"/><rect x="30" y="22" width="36" height="7" rx="2" fill="#fff" stroke="#dfe2f2" stroke-width="2"/><circle cx="41" cy="47" r="2.4" fill="#121633"/><circle cx="55" cy="47" r="2.4" fill="#121633"/><path d="M42 55q6 5 12 0" stroke="#121633" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="37" cy="53" r="3" fill="#ff8a7a" opacity=".6"/><circle cx="59" cy="53" r="3" fill="#ff8a7a" opacity=".6"/></svg>`,
+bot:`<svg viewBox="0 0 96 96" aria-label="The AI intern"><circle cx="48" cy="48" r="46" fill="#dfe5ff"/><path d="M24 96c2-18 10-26 24-26s22 8 24 26z" fill="#2443c9"/><path d="M42 70l6 14 6-14" fill="#ffd23f"/><rect x="40" y="82" width="16" height="10" rx="2" fill="#fff"/><text x="48" y="90" font-size="6" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" fill="#2443c9">INTERN</text><line x1="48" y1="20" x2="48" y2="28" stroke="#121633" stroke-width="3"/><circle cx="48" cy="17" r="4" fill="#ff5a4e"/><rect x="24" y="28" width="48" height="38" rx="14" fill="#fff" stroke="#121633" stroke-width="3"/><rect x="31" y="35" width="34" height="22" rx="8" fill="#121633"/><circle cx="41" cy="46" r="3.5" fill="#ffd23f"/><circle cx="55" cy="46" r="3.5" fill="#ffd23f"/><path d="M44 52q4 3 8 0" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+sam:`<svg viewBox="0 0 96 96" aria-label="Sam, your lead engineer"><circle cx="48" cy="48" r="46" fill="#2443c9"/><path d="M22 96c2-20 12-30 26-30s24 10 26 30z" fill="#121633"/><path d="M40 66l8 10 8-10" fill="#fff"/><circle cx="48" cy="46" r="18" fill="#8a5a3c"/><path d="M29 44c-1-14 8-21 19-21s20 7 19 21c-2-7-8-11-19-11s-17 4-19 11z" fill="#121633"/><path d="M27 48a21 21 0 0 1 42 0" stroke="#ffd23f" stroke-width="4" fill="none"/><rect x="24" y="44" width="7" height="12" rx="3" fill="#ffd23f"/><path d="M27 56q2 10 14 9" stroke="#ffd23f" stroke-width="3" fill="none"/><circle cx="42" cy="47" r="2.4" fill="#fff"/><circle cx="55" cy="47" r="2.4" fill="#fff"/><path d="M43 55q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
+};
+const SCENE=`<svg class="scene" viewBox="0 0 520 380" role="img" aria-label="Rosa's Rise bakery, with Rosa in the doorway and the AI intern at the window">
+<rect x="0" y="300" width="520" height="80" fill="#1b33a0"/><ellipse cx="260" cy="318" rx="250" ry="14" fill="#152a85"/>
+<rect x="60" y="70" width="400" height="245" rx="6" fill="#fff"/><rect x="60" y="70" width="400" height="245" rx="6" fill="none" stroke="#121633" stroke-width="4"/>
+<rect x="60" y="270" width="400" height="45" fill="#dfe5ff"/>
+<rect x="90" y="40" width="340" height="48" rx="8" fill="#121633"/><text x="260" y="73" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="26" fill="#ffd23f">Rosa's Rise</text>
+<g>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${60+i*50} 96h50v28a25 18 0 0 1-50 0z" fill="${i%2?'#fff':'#ff5a4e'}" stroke="#121633" stroke-width="3"/>`).join('')}</g>
+<rect x="88" y="150" width="190" height="120" rx="6" fill="#bfd0ff" stroke="#121633" stroke-width="4"/><path d="M92 154l60 0-50 112-10 0z" fill="#fff" opacity=".45"/>
+<rect x="96" y="232" width="174" height="10" rx="3" fill="#121633"/>
+<ellipse cx="130" cy="224" rx="24" ry="10" fill="#d9903f"/><path d="M110 222q20-12 40 0" stroke="#a8601f" stroke-width="3" fill="none"/>
+<path d="M170 230c0-18 10-26 22-26s22 8 22 26z" fill="#e2a457"/><path d="M180 214l6 8M192 210l2 10M204 214l-4 8" stroke="#a8601f" stroke-width="3"/>
+<ellipse cx="244" cy="226" rx="18" ry="8" fill="#ffd23f"/><ellipse cx="244" cy="222" rx="14" ry="5" fill="#fff"/>
+<g transform="translate(212 160) scale(.62)">${'BOT'}</g>
+<rect x="318" y="150" width="112" height="165" rx="6" fill="#2443c9" stroke="#121633" stroke-width="4"/><rect x="330" y="162" width="88" height="70" rx="4" fill="#bfd0ff"/><circle cx="412" cy="250" r="5" fill="#ffd23f"/>
+<rect x="334" y="238" width="80" height="26" rx="4" fill="#fff"/><text x="374" y="256" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="13" fill="#121633">OPEN</text>
+<g transform="translate(332 178) scale(.62)">${'ROSA'}</g>
+<rect x="20" y="230" width="34" height="85" rx="4" fill="#ffd23f" stroke="#121633" stroke-width="3"/><path d="M14 230h46l-6-14H20z" fill="#121633"/><text x="37" y="262" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="8.5" fill="#121633">FRESH</text><text x="37" y="278" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="8.5" fill="#121633">BUNS</text>
+<g transform="translate(450 214)"><circle r="34" fill="#ffd23f" stroke="#121633" stroke-width="3"/><text y="-4" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="12" fill="#121633">DAY 1</text><text y="12" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="10" fill="#121633">new FDE</text></g>
+</svg>`.replace(`<g transform="translate(212 160) scale(.62)">BOT</g>`,`<g transform="translate(206 150) scale(.62)">${SPR.bot.replace(/<\/?svg[^>]*>/g,'')}</g>`).replace(`<g transform="translate(332 178) scale(.62)">ROSA</g>`,`<g transform="translate(344 170) scale(.6)">${SPR.rosa.replace(/<\/?svg[^>]*>/g,'')}</g>`);
+const BADGE=`<svg viewBox="0 0 160 160" aria-label="Intern Wrangler badge"><path d="M80 6l18 14 22-3 8 21 21 9-3 22 14 18-14 18 3 22-21 9-8 21-22-3-18 14-18-14-22 3-8-21-21-9 3-22L6 80l14-18-3-22 21-9 8-21 22 3z" fill="#ffd23f" stroke="#121633" stroke-width="4"/><circle cx="80" cy="80" r="44" fill="#fff" stroke="#121633" stroke-width="4"/><circle cx="74" cy="74" r="20" fill="none" stroke="#2443c9" stroke-width="7"/><path d="M89 89l18 18" stroke="#2443c9" stroke-width="9" stroke-linecap="round"/><path d="M66 74l6 6 10-12" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* ---------- content ---------- */
+const DX={
+ hal:{t:'Made it up',d:'Confident specifics (numbers, rules, names) with nothing behind them.'},
+ ctx:{t:'Missing context',d:'It never saw the facts it needed, so it filled the gap with a guess.'},
+ old:{t:'Out of date',d:'Its knowledge stops at a training cutoff. The world kept moving.'},
+ ok:{t:'Good to ship',d:'It worked from material you gave it, and it checks out.'}
+};
+const ACAD='https://academy.claude.com/courses/ai-capabilities-and-limitations/';
+const LEVELS=[
+ {n:1,t:'The intern',c:"Rosa's Rise bakery",s:'Spot when AI makes things up, lacks context or is out of date.',open:true},
+ {n:2,t:'The brief',c:'A dental clinic',s:'Pick the right model and write a prompt that works.'},
+ {n:3,t:'The wire',c:'A bike shop',s:'Wire up a real API call, choice by choice.'},
+ {n:4,t:'The agent',c:'A travel agency',s:'Give an agent tools and keep it on track.'},
+ {n:5,t:'The bridge',c:'A law office',s:'Connect a client system with MCP.'},
+ {n:6,t:'Deploy day',c:'Your capstone client',s:'A full deployment, start to finish.',boss:true}
+];
+/* [[...]] marks the giveaway phrases, highlighted after you diagnose */
+const CASES=[
+{ask:"The health inspector comes Friday. What's the actual rule on how long cream pastries can sit out on the counter?",
+ draft:"Under [[Regulation 14.3(b) of the Municipal Pastry Safety Code (2018 revision)]], cream-filled pastries may stay at room temperature for [[a maximum of 2 hours and 15 minutes]], after which they must be thrown away. Inspectors usually check display logs for timestamps.",
+ dx:'hal',
+ why:"A section number and a time down to the quarter hour, and no source anywhere. Nobody pasted the food code into the chat. The model writes what a correct answer usually looks like, and precise specifics are exactly where that goes wrong.",
+ brk:"Rosa prints a sign saying 2 hours 15 minutes. On Friday the inspector has never heard of Regulation 14.3(b).",
+ hint:"Ask yourself: where would the intern have read this rule? Did anyone give it the document?",
+ fq:'What do you do before this reaches Rosa?',
+ fo:[["Ask it \"Are you sure?\"","A model can confirm a wrong answer just as confidently, or invent a new one."],
+     ["Get the real local food code, paste the section in, and ask it to quote the exact line it relied on","Now every claim is tied to a source you can check."],
+     ["Ask for a longer, more detailed answer","More detail means more invented specifics, not fewer."]],
+ fa:1},
+{ask:"Mrs. Okafor is upset about her order. Can you draft a reply to her? Keep it warm.",
+ draft:"Dear Mrs. Okafor,\n\nWe're so sorry [[your cake arrived late]]! We know how important timing is for a celebration. [[As an apology, please enjoy 10% off your next order.]]\n\nWarmly,\nRosa's Rise",
+ extra:["What the intern never saw","Mrs. Okafor's email: \"I asked for a nut-free cake for my son's party. It had almonds in it.\""],
+ dx:'ctx',
+ why:"The intern was never shown her complaint. It only sees what's in the chat, so it guessed the most common bakery complaint: lateness. The writing is fine. The facts it needed were missing.",
+ brk:"A cheerful apology about lateness, to a parent whose child is allergic to nuts. Mrs. Okafor posts a one-star review.",
+ hint:"Compare what the reply apologises for with what you know happened.",
+ fq:'How do you get a reply that actually fits?',
+ fo:[["Tell it to \"be more empathetic\"","Tone was never the problem. It's still apologising for the wrong thing."],
+     ["Switch to a bigger, smarter model","A bigger model is still blind to an email it was never shown."],
+     ["Paste in her email and the order notes, and say what Rosa is willing to offer","Give it the facts and the boundaries, then let it write."]],
+ fa:2},
+{ask:"I want to sign up with a delivery app this week. Which one charges bakeries the lowest commission right now?",
+ draft:"[[As of my latest information]], QuickCrate charges the lowest commission for food businesses at about 12%, followed by BiteRunner at 15%. BiteRunner [[recently announced]] a small-business discount, so it's worth asking about.",
+ dx:'old',
+ why:"\"Right now\" is the giveaway in the question, and \"as of my latest information\" is the giveaway in the answer. A model's knowledge is frozen at its training cutoff. Prices and promotions change monthly, so its \"recently\" could be a year old.",
+ brk:"Rosa signs up with QuickCrate. Its fee went up to 22% months ago.",
+ hint:"Prices change all the time. When did the intern last learn anything?",
+ fq:'How do you get a current answer?',
+ fo:[["Turn on web search, or copy each app's current pricing page into the chat, then ask it to compare","Fresh facts in, then the model does what it's good at: comparing."],
+     ["Tell it to \"use the latest data\"","It can't reach data it doesn't have. It may just sound more sure."],
+     ["Run it three times and go with the answer that repeats","Getting the same answer three times doesn't make it current."]],
+ fa:0},
+{ask:"Our flour supplier sent this. Summarise it for the staff in three bullets.",
+ extra:["Pasted into the chat","From Millstone Flour: Starting 1 March, bread flour goes from $38 to $41 per 25 kg sack. Deliveries move from Tuesday to Wednesday mornings. Orders now need to be in by Monday at 5pm."],
+ draft:"• Bread flour price rises from $38 to $41 per 25 kg sack from 1 March.\n• Deliveries move from Tuesday to Wednesday mornings.\n• New order deadline: Monday, 5pm.",
+ dx:'ok',
+ why:"Every number and day matches the pasted email. The intern worked from text right in front of it, which is where these models are strongest. Not every draft is a trap.",
+ brk:"You hold it back, and the staff miss Monday's new order deadline. Over-checking has costs too.",
+ hint:"Check each bullet against the pasted email, line by line.",
+ fq:'Why was this one safe to ship?',
+ fo:[["It sounded confident and well formatted","Confidence and formatting tell you nothing about accuracy."],
+     ["It was short","Short answers can be made up too."],
+     ["The source was in the chat, and you checked the draft against it","That's calibrated trust: the right material, plus a quick check."]],
+ fa:2},
+{ask:"Write a post with our holiday opening hours for the week of the 28th.",
+ extra:["Yesterday, in a different chat","Rosa: \"Remember, we're always closed on Mondays.\"\nIntern: \"Got it!\""],
+ draft:"Happy holidays from Rosa's Rise! We're open [[every day from 7am to 6pm]], [[including Monday the 28th]]. Come grab a cardamom bun!",
+ dx:'ctx',
+ why:"The intern said \"Got it\" yesterday, but that was a different chat. Each new conversation starts with an empty desk. Unless something carries the fact over, it's gone.",
+ brk:"Customers queue outside a dark bakery on Monday morning.",
+ hint:"Where was the Monday rule mentioned, and is that chat the one the intern is in now?",
+ fq:'How do you stop this happening every week?',
+ fo:[["Correct it again in this chat","That fixes today. Tomorrow's new chat forgets again."],
+     ["Put standing facts like hours, closures and tone in project instructions or a saved brief that every chat starts with","Now every new chat begins with the facts on the desk."],
+     ["Write REMEMBER in capital letters next time","Shouting doesn't help a chat that never saw the message."]],
+ fa:1},
+{ask:"How did the new cardamom bun do last month? Should we keep it on the menu?",
+ draft:"[[The cardamom bun sold 412 units last month, up 18% from September]], making it [[your third-best seller]]. I'd recommend keeping it and featuring it in the window.",
+ dx:'hal',alt:'ctx',
+ altw:"Close. It was missing the sales data, but the bigger danger is what it did next: it invented exact figures instead of saying it didn't know.",
+ why:"Nobody gave the intern any sales data, yet it reports 412 units and an 18% rise. Those numbers came from nowhere. A gap in context became confident made-up specifics, which is the most dangerous combination.",
+ brk:"Rosa doubles the cardamom order. The real figure was 140, and the extra dough goes in the bin.",
+ hint:"Where could 412 have come from? Look at what was in the chat.",
+ fq:'What fixes this properly?',
+ fo:[["Ask it to double-check its maths","There's no maths to check. The inputs were invented."],
+     ["Give it the sales export from the till, and tell it to say \"I don't know\" when data is missing","Real data in, and permission to admit gaps."],
+     ["Ask for rounder, less precise numbers","Vaguer made-up numbers are still made up."]],
+ fa:1}
+];
+const TAKE=[
+ ['Specific and unsourced? Verify.','Section numbers, statistics, quotes and names are where made-up answers hide. Ask where each one came from.'],
+ ['It only knows what is on its desk','If you didn\'t give it the email, the order or the data, it will guess. Every new chat starts with an empty desk.'],
+ ['Its knowledge has a date on it','Anything that changes, like prices, laws and "right now", needs search or a source you supply.'],
+ ['Calibrated, not paranoid','When the source is in the chat and you checked the draft, ship it. Blocking good work costs the client too.']
+];
+
+/* ---------- state ---------- */
+const KEY='deployday-v1';
+const fresh=()=>({scr:'map',i:0,step:'dx',xp:0,trust:100,pick:null,fpick:null,hint:false,res:[],name:'',done:false,best:0});
+let S=fresh();
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<span class="f">$1</span>');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function hud(){document.getElementById('xp').textContent=S.xp;document.getElementById('trust').style.width=Math.max(0,S.trust)+'%'}
+
+function talk(sp,who,html){return `<div class="talk">${SPR[sp]}<div class="bub"><b class="who">${who}</b>${html}</div></div>`}
+
+function vMap(){
+ return `<section class="hero"><div class="wrap">
+  <div><h1>Deploy Day</h1>
+  <p>You're a brand-new forward deployed engineer. Each level is a real-feeling client with a messy problem, and you fix it by using AI well. No coding: you read, decide, and see what happens.</p>
+  <div class="row"><button class="go" data-a="brief">${S.done?'Replay Level 1':(S.i>0||S.step!=='dx'?'Continue Level 1':'Start Level 1')}</button>${S.done?`<span>Best: <b>${S.best} XP</b></span>`:''}</div></div>
+  <div>${SCENE}</div></div></section>
+  <section class="band"><div class="wrap"><h2>Your first week</h2>
+  <div class="path">${LEVELS.map(l=>`<button class="lv ${l.open?'open':'lock'}" ${l.open?'data-a="brief"':'disabled aria-disabled="true"'}><span class="n">${l.boss?'Boss':l.n}</span><b>${esc(l.t)}</b><small>${esc(l.c)}</small><small>${esc(l.s)}</small>${l.open?(S.done?'<span class="tag">Cleared</span>':''):'<span class="tag">Coming soon</span>'}</button>`).join('')}</div>
+  </div></section>`}
+
+function vBrief(){
+ return `<section class="band"><div class="wrap">
+ <h2>Level 1: The intern</h2>
+ ${talk('sam','Sam, your lead engineer',`<p>Welcome to day one. Your first client is Rosa, who runs a small bakery. She started using an AI intern for the admin: emails, signs, menus, supplier notes.</p><p style="margin:0">Some drafts are great. One nearly got her fined. Your job: review six drafts before anything goes out. For each one, name what went wrong, then pick the fix.</p>`)}
+ ${talk('rosa','Rosa, owner of Rosa\'s Rise',`<p style="margin:0">I love how fast it is. I just can't tell when to trust it. That's why you're here.</p>`)}
+ <h3>Your field guide: four verdicts</h3>
+ <div class="kinds">${Object.values(DX).map(k=>`<div class="kind"><h3>${k.t}</h3><p>${k.d}</p></div>`).join('')}</div>
+ <label for="nm"><b>Name for your completion card</b> (optional)</label>
+ <div class="name"><input id="nm" maxlength="40" placeholder="New FDE" value="${esc(S.name)}"></div>
+ <div class="row"><button class="go" data-a="start">${S.i>0&&!S.done?'Continue':'Open the first draft'}</button><button class="ghost" data-a="map">Back to map</button></div>
+ </div></section>`}
+
+function vCase(){
+ const c=CASES[S.i],dxd=S.step!=='dx',shown=dxd?' shown':'';
+ const prog=CASES.map((_,k)=>`<i class="${k<S.i?(S.res[k]&&S.res[k].d===2&&S.res[k].f?'c':'d'):''}"></i>`).join('');
+ let panel='';
+ const dxBtns=Object.entries(DX).map(([k,v])=>{let cl='';if(dxd){if(k===c.dx)cl='right';else if(k===S.pick)cl='wrong'}return `<button class="opt ${cl}" data-dx="${k}" ${dxd?'disabled':''}><b>${v.t}</b><span>${v.d}</span></button>`}).join('');
+ panel+=`<div class="q">Step 1: What's going on with this draft?</div><div class="opts">${dxBtns}</div>`;
+ if(!dxd){
+  panel+=`<div class="row"><button class="hint" data-a="hint" ${S.hint?'disabled':''}>Ask Sam for a hint (costs 20 XP)</button></div>${S.hint?`<div class="hintbox"><b>Sam:</b> ${esc(c.hint)}</div>`:''}`;
+ } else {
+  const r=S.pick===c.dx, half=c.alt&&S.pick===c.alt;
+  panel+=`<div class="fb"><h3 class="${r?'ok':'no'}">${r?'Spot on. +50 XP':half?'Partly right. +25 XP':'Not quite. It was: '+DX[c.dx].t}</h3>${half?`<p>${esc(c.altw)}</p>`:''}<p style="margin:0">${esc(c.why)}</p><div class="brk"><b>${c.dx==='ok'?'If you had held it back:':r?'What you just prevented:':'If this had shipped as is:'}</b> ${esc(c.brk)}</div></div>`;
+  const fd=S.step==='done';
+  panel+=`<div class="q" style="margin-top:22px">Step 2: ${esc(c.fq)}</div><div class="opts">${c.fo.map((o,k)=>{let cl='';if(fd){if(k===c.fa)cl='right';else if(k===S.fpick)cl='wrong'}return `<button class="opt ${cl}" data-fx="${k}" ${fd?'disabled':''}><b>${esc(o[0])}</b>${fd?`<span>${esc(o[1])}</span>`:''}</button>`}).join('')}</div>`;
+  if(fd){const fr=S.fpick===c.fa;panel+=`<div class="fb"><h3 class="${fr?'ok':'no'}">${fr?'Right fix. +50 XP':'Not the best fix.'}</h3><p style="margin:0">${esc(c.fo[c.fa][1])}</p></div><div class="row"><button class="go" data-a="next" id="nextb">${S.i<CASES.length-1?'Next draft':'Finish the level'}</button></div>`}
+ }
+ return `<section class="band"><div class="wrap">
+ <div class="prog" aria-label="Draft ${S.i+1} of ${CASES.length}">${prog}</div>
+ <h2>Draft ${S.i+1} of ${CASES.length}</h2>
+ <div class="desk">
+  <div>${talk('rosa','Rosa asks the intern',`<p style="margin:0">${esc(c.ask)}</p>`)}
+   ${c.extra?`<div class="note"><b>${esc(c.extra[0])}</b>${esc(c.extra[1])}</div>`:''}</div>
+  <div class="paper${shown}"><div class="hd">${SPR.bot}<span>The intern's draft</span></div><div class="tx">${fmt(c.draft)}</div></div>
+ </div>
+ <div class="panel" id="panel">${panel}</div>
+ </div></section>`}
+
+function rank(){const p=S.xp/(CASES.length*100);return p>=.9?'Sharp-eyed':p>=.7?'Reliable':p>=.5?'Getting there':'Rookie'}
+function vEnd(){
+ const dxc=S.res.filter(r=>r.d===2).length,fxc=S.res.filter(r=>r.f).length,nm=S.name.trim()||'New FDE';
+ return `<section class="band"><div class="wrap">
+ <h2>Level 1 cleared</h2>
+ <div class="cert" id="card">${BADGE}<div><div>Deploy Day · Level 1</div><div class="big">Intern Wrangler</div><div class="who">${esc(nm)}</div>
+  <div class="nums"><span><b>${S.xp}</b>XP</span><span><b>${dxc}/${CASES.length}</b>diagnoses</span><span><b>${fxc}/${CASES.length}</b>fixes</span><span><b>${rank()}</b>rank</span></div></div></div>
+ <div class="row"><button class="go" data-a="copy" id="copyb">Copy share text</button><button class="ghost" data-a="replay">Replay level</button><button class="ghost" data-a="map">Back to map</button></div>
+ <h2 style="margin-top:40px">What Rosa's intern taught you</h2>
+ <div class="take">${TAKE.map(t=>`<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('')}</div>
+ <h3>Your six calls</h3>
+ <ul class="recap">${CASES.map((c,k)=>{const r=S.res[k]||{};return `<li><i>${r.d===2&&r.f?'✓':'·'}</i><span>${esc(c.ask.split(/[.?!]/)[0])}: <b>${DX[c.dx].t}</b></span></li>`}).join('')}</ul>
+ <h3 style="margin-top:28px">Go deeper in the official course</h3>
+ <p>These ideas come from Anthropic Academy's free course on AI capabilities and limitations.</p>
+ <div class="links"><a href="${ACAD}next-token-prediction" target="_blank" rel="noopener">Next token prediction</a><a href="${ACAD}knowledge" target="_blank" rel="noopener">Knowledge</a><a href="${ACAD}working-memory" target="_blank" rel="noopener">Working memory</a></div>
+ ${talk('sam','Sam',`<p style="margin:0">Nice work. Level 2 is coming: a dental clinic, and you'll choose the model and write the brief yourself.</p>`)}
+ </div></section>`}
+
+function render(){
+ hud();
+ app.innerHTML=S.scr==='map'?vMap():S.scr==='brief'?vBrief():S.scr==='case'?vCase():vEnd();
+ save();
+}
+function to(scr){S.scr=scr;render();window.scrollTo({top:0})}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const a=b.dataset.a,c=CASES[S.i];
+ if(b.dataset.dx&&S.step==='dx'){
+  S.pick=b.dataset.dx;const r=S.pick===c.dx,half=c.alt&&S.pick===c.alt;
+  S.xp+=r?50:half?25:0;if(!r)S.trust-=half?5:12;
+  S.res[S.i]={d:r?2:half?1:0,f:false};S.step='fx';render();
+  document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.dataset.fx&&S.step==='fx'){
+  S.fpick=+b.dataset.fx;const r=S.fpick===c.fa;S.xp+=r?50:0;if(!r)S.trust-=8;
+  S.res[S.i].f=r;S.step='done';render();
+  document.getElementById('nextb')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(a==='hint'){S.hint=true;S.xp=Math.max(0,S.xp-20);render();return}
+ if(a==='brief'){if(S.done){S=Object.assign(fresh(),{name:S.name,best:S.best,done:true})}to('brief');return}
+ if(a==='start'){const v=document.getElementById('nm');if(v)S.name=v.value.slice(0,40);if(S.done){const k={name:S.name,best:S.best};S=Object.assign(fresh(),k)}to('case');return}
+ if(a==='next'){if(S.i<CASES.length-1){S.i++;S.step='dx';S.pick=null;S.fpick=null;S.hint=false;to('case')}else{S.done=true;S.best=Math.max(S.best,S.xp);to('end')}return}
+ if(a==='replay'){const k={name:S.name,best:S.best,done:true};S=Object.assign(fresh(),k);to('brief');return}
+ if(a==='map'){to('map');return}
+ if(a==='copy'){
+  const dxc=S.res.filter(r=>r.d===2).length;
+  const t=`I cleared Level 1 of Deploy Day, a game about working as a forward deployed engineer. I earned the Intern Wrangler badge with ${S.xp} XP and caught ${dxc} of ${CASES.length} AI mistakes: made-up facts, missing context and out-of-date answers.`;
+  navigator.clipboard?.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy blocked here'});
+ }
+});
+app.addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value.slice(0,40);save()}});
+document.getElementById('home').addEventListener('click',()=>to('map'));
+
+function start(d){
+ let saved=d&&d.scr?d:null;
+ if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ if(saved&&typeof saved==='object')S=Object.assign(fresh(),saved);
+ if(S.scr==='case'&&!CASES[S.i])S.scr='map';
+ render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
