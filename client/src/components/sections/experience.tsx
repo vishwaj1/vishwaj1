@@ -3,14 +3,14 @@ import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 const experiences = [
   {
-    title: "Software Engineer",
+    title: "Founding Engineer, AI Platform",
     company: "Lexsy.ai",
     period: "July 2025 - Present",
     description: [
-      "Building and scaling a legal-tech automation platform with a microservices architecture (Node.js, Express, PostgreSQL, Docker, Temporal).",
-      "Developed secure, role-based client and lawyer workflows, enabling automated compliance document generation (Stripe, DocuSign, Dropbox integrations).",
-      "Designed RESTful APIs and inter-service communication protocols to streamline onboarding, engagement agreements, and regulatory filings.",
-      "Improved front-end experience by implementing responsive React/Next.js components with real-time workflow tracking."
+      "Joined as the founding engineer and built most of the product before the team grew: a founder portal and a lawyer portal on one shared company record, serving ~50 clients.",
+      "Built two role-scoped AI agents and the MCP layer behind them, a 106-tool internal server and a 13-tool public server. Agents prepare work, but only a lawyer can approve, send for signature, or message the client.",
+      "Automated document drafting on Word templates with redlines, and tied signing through Dropbox Sign to the company record, so the data room, matter, and cap table update when the last signature lands.",
+      "Architected React/TypeScript portals on Node.js/NestJS and PostgreSQL/Supabase with tenant isolation, audit-logged agent actions, and RAG over client data rooms."
     ]
   },
   {

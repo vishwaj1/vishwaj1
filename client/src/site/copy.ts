@@ -133,7 +133,7 @@ export const cases = {
         body: "Reporting dashboards got 35% faster through query and data-flow work. The classification workflow cut repetitive manual review by 22%.",
       },
     ],
-    stack: "React · TypeScript · Node.js · REST · Docker",
+    stack: "REST services · Data modeling · RBAC · Query optimization · BERT",
   },
   "trust-passport": {
     title: "Trust Passport",
