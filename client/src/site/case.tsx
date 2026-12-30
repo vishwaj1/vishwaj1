@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { goBackOr } from "@/lib/scroll-manager";
 import { cases, type Shot, type Story } from "./copy";
+import { Gallery } from "./gallery";
 import { track } from "./hi-data";
 import { boxSecondary, Closing, label, mono, sans, serif } from "./ui";
 
-function Figure({ image, className = "", eager = false }: { image: Shot; className?: string; eager?: boolean }) {
+function Figure({ image, className = "" }: { image: Shot; className?: string }) {
   return (
     <figure className={className}>
       <img
@@ -13,7 +14,7 @@ function Figure({ image, className = "", eager = false }: { image: Shot; classNa
         alt={image.alt}
         width={image.width}
         height={image.height}
-        loading={eager ? "eager" : "lazy"}
+        loading="lazy"
         decoding="async"
         className="h-auto w-full border border-[#2a2622]"
         // Never larger than the file, so small screenshots stay sharp.
@@ -68,11 +69,7 @@ export function CasePage({ slug }: { slug: string }) {
               </div>
             )}
             {story.images && (
-              <div className="mt-8 space-y-4">
-                {story.images.map((image) => (
-                  <Figure key={image.src} image={image} eager />
-                ))}
-              </div>
+              <Gallery images={story.images} name={story.title} eager className="mt-8" />
             )}
             <div className="mt-10 space-y-9">
               {story.sections.map((section, index) => (

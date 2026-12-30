@@ -7,6 +7,11 @@ import unscroll from "@/assets/projects/unscroll.jpg";
 import deployDay from "@/assets/projects/deploy-day.jpg";
 import studyGuide from "@/assets/projects/study-guide.jpg";
 import rafterLoop from "@/assets/projects/rafterloop.jpg";
+import rafterLoopHelp from "@/assets/projects/rafterloop-how-we-help.jpg";
+import rafterLoopGuide from "@/assets/projects/rafterloop-guide.jpg";
+import rafterLoopBlog from "@/assets/projects/rafterloop-blog.jpg";
+import rafterLoopBooking from "@/assets/projects/rafterloop-booking.jpg";
+import rafterLoopVideos from "@/assets/projects/rafterloop-videos.jpg";
 
 export const person = {
   name: "Vishwanth Reddy Jakka",
@@ -183,7 +188,7 @@ export const cases = {
     kind: "project",
     links: unscrollLinks,
     images: [
-      { src: unscroll, alt: "Three Unscroll screens: setup, the Today clock, and the Rules list", width: 1400, height: 875 },
+      { src: unscroll, alt: "Three Unscroll screens: setup, the Today clock, and the Rules list", caption: "setup, today, and rules", width: 1400, height: 875 },
     ],
     sections: [
       {
@@ -233,8 +238,8 @@ export const cases = {
     kind: "project",
     links: deployDayLinks,
     images: [
-      { src: deployDay, alt: "Deploy Day start screen: Rosa's bakery storefront above a map of the game's six levels", width: 1280, height: 800 },
-      { src: studyGuide, alt: "Study guide, module 1: AI capabilities and limitations, with its four properties", width: 1280, height: 800 },
+      { src: deployDay, alt: "Deploy Day start screen: Rosa's bakery storefront above a map of the game's six levels", caption: "the game: six clients, six levels", width: 1280, height: 800 },
+      { src: studyGuide, alt: "Study guide, module 1: AI capabilities and limitations, with its four properties", caption: "the study guide, module 1", width: 1280, height: 800 },
     ],
     sections: [
       {
@@ -264,7 +269,11 @@ export const cases = {
     kind: "project",
     links: rafterLoopLinks,
     images: [
-      { src: rafterLoop, alt: "RafterLoop home page: Keep every roofing job moving", width: 1600, height: 1000 },
+      { src: rafterLoop, alt: "RafterLoop home page on desktop and phone: Keep every roofing job moving", caption: "the live site, on desktop and phone", width: 1600, height: 900 },
+      { src: rafterLoopHelp, alt: "RafterLoop page on the problems it fixes, starting with lead intake and callbacks", caption: "what gets stuck, and what might change", width: 1600, height: 1000 },
+      { src: rafterLoopGuide, alt: "RafterLoop guide: Choosing Roofing Software, with a worksheet to download", caption: "the software-buying guide and its worksheet", width: 1600, height: 1000 },
+      { src: rafterLoopBlog, alt: "RafterLoop blog and updates page listing articles", caption: "articles and short videos", width: 1600, height: 1000 },
+      { src: rafterLoopBooking, alt: "RafterLoop booking page: Book a 15-minute roofing operations call", caption: "the booking page", width: 1600, height: 1000 },
     ],
     sections: [
       {
@@ -290,6 +299,13 @@ export const cases = {
           { lead: "Written content", text: "four articles and one software-buying guide, with four downloadable worksheets." },
           { lead: "Video", text: "eight short vertical videos, each published on Facebook, Instagram and YouTube." },
         ],
+        image: {
+          src: rafterLoopVideos,
+          alt: "Stills from four RafterLoop videos, each following a fictional roofing job through one office problem",
+          caption: "four of the eight videos. every job is fictional",
+          width: 1600,
+          height: 900,
+        },
       },
       {
         heading: "Under the hood",
