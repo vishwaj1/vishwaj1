@@ -86,7 +86,7 @@ export const cases = {
       },
       {
         heading: "The gate",
-        body: "Behind both agents, a 106-tool internal MCP server and a 13-tool public server unlock actions by role. Agents prepare the work, but only a lawyer can approve, send for signature, or message the client. Models suggest, rules decide, people approve.",
+        body: "Behind both agents, an internal MCP server of about 20 tools and a 13-tool public server unlock actions by role. Agents prepare the work, but only a lawyer can approve, send for signature, or message the client. Models suggest, rules decide, people approve.",
       },
       {
         heading: "What is running",
@@ -110,7 +110,7 @@ export const cases = {
       },
       {
         heading: "What is running",
-        body: "About 3,000 requests a day, with an error rate under 1%. Docker, GitHub Actions, monitoring, and query work brought average API latency from 450 ms to 180 ms.",
+        body: "About 3,000 requests a day, with an error rate under 1%. Profiling and SQL optimization brought average API latency from 450 ms to 180 ms. Releases ship through Docker and GitHub Actions, with monitoring in place.",
       },
     ],
     stack: "React · TypeScript · Node.js · PostgreSQL · GraphQL · AWS",
@@ -459,7 +459,7 @@ export const results = [
     slug: "lexsy",
     org: "lexsy.ai",
     when: "2025 — now",
-    stat: "106",
+    stat: "~20",
     unit: "MCP tools behind two agents",
     line: "Most of a legal workspace for founders and their lawyers, serving about 50 clients. Agents prepare the work; only a lawyer can approve, sign, or message the client.",
     note: "models suggest, rules decide, people approve",

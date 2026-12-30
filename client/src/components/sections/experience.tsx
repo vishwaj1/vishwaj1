@@ -8,7 +8,7 @@ const experiences = [
     period: "July 2025 - Present",
     description: [
       "Joined as the founding engineer and built most of the product before the team grew: a founder portal and a lawyer portal on one shared company record, serving ~50 clients.",
-      "Built two role-scoped AI agents and the MCP layer behind them, a 106-tool internal server and a 13-tool public server. Agents prepare work, but only a lawyer can approve, send for signature, or message the client.",
+      "Built two role-scoped AI agents and the MCP layer behind them, an internal server of about 20 tools and a 13-tool public server. Agents prepare work, but only a lawyer can approve, send for signature, or message the client.",
       "Automated document drafting on Word templates with redlines, and tied signing through Dropbox Sign to the company record, so the data room, matter, and cap table update when the last signature lands.",
       "Architected React/TypeScript portals on Node.js/NestJS and PostgreSQL/Supabase with tenant isolation, audit-logged agent actions, and RAG over client data rooms."
     ]
@@ -21,7 +21,8 @@ const experiences = [
       "Delivered Campus Pantry, a real-time meal-reservation site that lowers food waste and aids food-insecure students.",
       "Built React and TypeScript front end with Redux and Google Maps, mobile loads under one second for more than two thousand users.",
       "Designed REST and GraphQL APIs with Node.js, Express, PostgreSQL, implemented JWT role-based auth, and sustained about 3000 reservation requests per day with an error rate under one percent.",
-      "Containerised services in Docker and wired a GitHub Actions CI/CD pipeline for blue-green deployments on AWS EC2 and RDS, added OpenTelemetry and Grafana monitoring that cut average API latency from 450 ms to 180 ms."
+      "Containerised services in Docker and wired a GitHub Actions CI/CD pipeline for blue-green deployments on AWS EC2 and RDS, with OpenTelemetry and Grafana monitoring.",
+      "Cut average API latency from 450 ms to 180 ms through profiling and SQL optimization."
     ]
   },
   {

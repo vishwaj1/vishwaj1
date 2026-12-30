@@ -14,7 +14,7 @@ Forward-deployed engineer.
 - Founding Engineer, AI Platform, Lexsy.ai (Jul 2025 to present, remote)
 - Built most of a legal workspace for startup founders and their lawyers, serving about 50 clients
 - Two role-scoped agents: Ask Lexsy (knows the founder's company, collects missing facts, drafts documents) and a lawyer agent
-- MCP layer: a 106-tool internal server and a 13-tool public server; agents prepare work, only a lawyer can approve, send for signature, or message the client
+- MCP layer: an internal server of about 20 tools and a 13-tool public server; agents prepare work, only a lawyer can approve, send for signature, or message the client
 - Matter engine (incorporation, hiring, SAFEs, equity grants, NDAs), Word-template drafting with redlines, Dropbox Sign, RAG over client data rooms
 - Principle: models suggest, rules decide, people approve
 

@@ -660,7 +660,7 @@ export default function Hi({ params }: { params?: { n?: string } }) {
               <dd className="mt-1 text-[17px] leading-relaxed text-[#c9c2b5]">
                 <span className="block">Founding engineer at Lexsy, building the legal workspace founders and their lawyers use.</span>
                 <span className="mt-3 block opacity-80">
-                  Their work never arrives as a clean spec, so I sit in on incorporations, equity, and signing, then build the system: two AI agents, a 106-tool MCP server, and a lawyer who approves every action that matters.
+                  Their work never arrives as a clean spec, so I sit in on incorporations, equity, and signing, then build the system: two AI agents, an MCP server of about 20 tools, and a lawyer who approves every action that matters.
                 </span>
               </dd>
             </div>
