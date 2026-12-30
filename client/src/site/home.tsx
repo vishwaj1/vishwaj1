@@ -299,34 +299,42 @@ export default function Home() {
             <h2 id="projects-h" className={label}>
               things you can open
             </h2>
-            <div className="mt-5 grid gap-8 md:grid-cols-2">
-              {doors.map((door) => (
-                <a
-                  key={door.name}
-                  href={door.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4845a]"
-                >
-                  <span className="block aspect-[16/10] overflow-hidden border border-[#2a2622] bg-[#16140f]">
-                    <img
-                      src={door.image}
-                      alt={`${door.name} screenshot`}
-                      width={1400}
-                      height={875}
-                      loading="lazy"
-                      decoding="async"
-                      className={`h-full w-full transition duration-500 group-hover:scale-[1.02] ${
-                        door.fit === "contain" ? "object-contain p-5" : "object-cover object-top"
-                      }`}
-                    />
-                  </span>
-                  <span className="mt-3 block text-[1.75rem] leading-tight" style={serif}>
-                    {door.name} <span className="text-[#a39e93]">↗</span>
-                  </span>
-                  <span className="mt-1 block max-w-md text-[16px] leading-relaxed text-[#c9c2b5]">{door.line}</span>
-                </a>
-              ))}
+            <div className="mt-5 grid gap-8 md:grid-cols-3">
+              {doors.map((door) => {
+                // Doors to a story on this site stay in the tab; the rest open the project itself.
+                const internal = door.href.startsWith("/");
+                const className = "group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4845a]";
+                const content = (
+                  <>
+                    <span className="block aspect-[16/10] overflow-hidden border border-[#2a2622] bg-[#16140f]">
+                      <img
+                        src={door.image}
+                        alt={`${door.name} screenshot`}
+                        width={1400}
+                        height={875}
+                        loading="lazy"
+                        decoding="async"
+                        className={`h-full w-full transition duration-500 group-hover:scale-[1.02] ${
+                          door.fit === "contain" ? "object-contain p-5" : "object-cover object-top"
+                        }`}
+                      />
+                    </span>
+                    <span className="mt-3 block text-[1.75rem] leading-tight" style={serif}>
+                      {door.name} <span className="text-[#a39e93]">{internal ? "→" : "↗"}</span>
+                    </span>
+                    <span className="mt-1 block max-w-md text-[16px] leading-relaxed text-[#c9c2b5]">{door.line}</span>
+                  </>
+                );
+                return internal ? (
+                  <Link key={door.name} href={door.href} className={className}>
+                    {content}
+                  </Link>
+                ) : (
+                  <a key={door.name} href={door.href} target="_blank" rel="noreferrer" className={className}>
+                    {content}
+                  </a>
+                );
+              })}
             </div>
           </section>
 

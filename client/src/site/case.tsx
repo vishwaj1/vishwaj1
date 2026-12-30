@@ -1,15 +1,33 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { goBackOr } from "@/lib/scroll-manager";
-import { cases } from "./copy";
+import { cases, type Case } from "./copy";
 import { track } from "./hi-data";
 import { boxSecondary, Closing, label, mono, sans, serif } from "./ui";
 
+function Figure({ image, className = "", eager = false }: { image: NonNullable<Case["image"]>; className?: string; eager?: boolean }) {
+  return (
+    <figure className={className}>
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className="h-auto w-full border border-[#2a2622]"
+        // Never larger than the file, so small screenshots stay sharp.
+        style={{ maxWidth: image.width }}
+      />
+      <figcaption className={`${label} mt-2`}>{image.caption}</figcaption>
+    </figure>
+  );
+}
 
 export function CasePage({ slug }: { slug: string }) {
   const aliases: Record<string, keyof typeof cases> = { pantry: "umbc" };
   const key = (aliases[slug] ?? slug) as keyof typeof cases;
-  const story = cases[key];
+  const story: Case | undefined = cases[key];
 
   const [, navigate] = useLocation();
 
@@ -21,8 +39,8 @@ export function CasePage({ slug }: { slug: string }) {
   return (
     <div style={{ ...sans, color: "#f3efe6" }} className="min-h-[100svh] overflow-x-clip bg-[#0c0b09]">
       <main className="mx-auto max-w-2xl px-[max(1.125rem,env(safe-area-inset-left))] pb-[max(3rem,env(safe-area-inset-bottom))] pt-6 sm:px-8 sm:pt-10">
-        {/* Returns to the exact spot on the previous page; opens the home page's proof if they arrived directly. */}
-        <button type="button" onClick={() => goBackOr(navigate, "/#proof")} className={`${boxSecondary} px-3`}>
+        {/* Returns to the exact spot on the previous page; opens the story's section of the home page if they arrived directly. */}
+        <button type="button" onClick={() => goBackOr(navigate, `/#${story?.from ?? "proof"}`)} className={`${boxSecondary} px-3`}>
           ← back
         </button>
 
@@ -40,6 +58,12 @@ export function CasePage({ slug }: { slug: string }) {
               {story.title}
             </h1>
             <p className={`${mono} mt-3 text-[13px] lowercase text-[#a39e93]`}>{story.when}</p>
+            {story.live && (
+              <a href={story.live.href} target="_blank" rel="noreferrer" className={`${boxSecondary} mt-5`}>
+                {story.live.text} ↗
+              </a>
+            )}
+            {story.image && <Figure image={story.image} className="mt-8" eager />}
             <div className="mt-10 space-y-9">
               {story.sections.map((section, index) => (
                 <section key={section.heading}>
@@ -48,6 +72,7 @@ export function CasePage({ slug }: { slug: string }) {
                     {section.heading}
                   </h2>
                   <p className="mt-2 text-[17px] leading-relaxed text-[#c9c2b5]">{section.body}</p>
+                  {section.image && <Figure image={section.image} className="mt-6" />}
                 </section>
               ))}
             </div>

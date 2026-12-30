@@ -30,6 +30,7 @@ Forward-deployed engineer.
 - Cloud and delivery: AWS, Docker, GitHub Actions CI/CD, monitoring, RBAC, tenant isolation
 
 ## Projects
+- Trust Passport: consent-first verification for families arranging marriages across India and the US. Live pilot on test data, with simulated vendors. Story: https://vishwanth.dev/work/trust-passport Pilot: https://trust-passport-iota.vercel.app
 - Pretty Prompt: rewrites a prompt, scores it, and keeps the history. https://prettyprompt.vercel.app/
 - Web Talk: say what you want, and the browser does the next thing. https://github.com/vishwaj1/Web-Talk
 

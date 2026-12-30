@@ -1,6 +1,8 @@
 import profile from "@/assets/profile-hero.jpg";
 import prettyPrompt from "@/assets/projects/pretty-prompt.jpg";
 import webTalk from "@/assets/projects/web-talk.png";
+import trustPassport from "@/assets/projects/trust-passport.jpg";
+import trustPassportResult from "@/assets/projects/trust-passport-result.png";
 
 export const person = {
   name: "Vishwanth Reddy Jakka",
@@ -16,6 +18,20 @@ export const person = {
   phoneDisplay: "+1 443 992 2881",
   cardEmail: "hi@vishwanth.dev",
   resume: `${import.meta.env.BASE_URL}VishwanthReddyJakka_SoftwareEngineer.pdf`,
+};
+
+type Shot = { src: string; alt: string; caption: string; width: number; height: number };
+
+export type Case = {
+  title: string;
+  when: string;
+  role: string;
+  /** Where the story sits on the home page; "back" lands there on a direct visit. Defaults to proof. */
+  from?: "proof" | "projects";
+  live?: { href: string; text: string };
+  image?: Shot;
+  sections: readonly { heading: string; body: string; image?: Shot }[];
+  stack: string;
 };
 
 export const cases = {
@@ -83,11 +99,62 @@ export const cases = {
     ],
     stack: "React · TypeScript · Node.js · REST · Docker",
   },
-} as const;
+  "trust-passport": {
+    title: "Trust Passport",
+    when: "Dec 2026 · Live pilot on test data",
+    role: "Personal project",
+    from: "projects",
+    live: { href: "https://trust-passport-iota.vercel.app", text: "open the live pilot" },
+    image: {
+      src: trustPassport,
+      alt: "Trust Passport home page: Verify yourself. Share proof, not paperwork. Next to it, a sample passport with a QR code.",
+      caption: "the live pilot, with a sample passport",
+      width: 1600,
+      height: 1000,
+    },
+    sections: [
+      {
+        heading: "The problem",
+        body: "Indian families already pay private detectives to check a prospective spouse, and it gets harder when one side lives in the US. My first idea included a covert quick scan. The research said it probably had no lawful basis in India and could make the business a data broker in the US, so I dropped it and turned the model around: people verify themselves and choose what to share.",
+      },
+      {
+        heading: "What shipped",
+        body: "A person consents to each check: identity, work, education, court records, marital status, immigration, or credit band. The results become a signed, expiring passport with a QR code anyone can scan to check it is genuine, without seeing what is in it. When both families verify, neither passport opens until both are shared. Matchmakers get a REST API, signed webhooks, and a five-tool MCP server for their own AI assistants.",
+        image: {
+          src: trustPassportResult,
+          alt: "A completed passport for an invented person, listing each check, its result, and where it was searched.",
+          caption: "what the other family sees. invented person, test data",
+          width: 468,
+          height: 445,
+        },
+      },
+      {
+        heading: "The gate",
+        body: "Claude is integrated to compare court records with the person and to advise the analyst. Anything that might be a match goes to a human, who decides. I built the evals around the two costliest mistakes: linking an innocent person to a case, and dismissing a real record.",
+      },
+      {
+        heading: "Under the hood",
+        body: "Raw results are encrypted and tied to their own database row, and the app cannot edit or delete the audit log. Traces export only approved fields, to keep personal data out. 650 automated tests pass in CI, including 104 integration tests on real Postgres.",
+      },
+      {
+        heading: "What is running",
+        body: "A pilot on free hosting, with no always-on worker and database migrations that run before every deploy. The verification vendors are simulated, so no real personal data goes through it yet.",
+      },
+    ],
+    stack: "TypeScript · Next.js · React · PostgreSQL / Supabase · Drizzle · pg-boss · Claude API · MCP · OpenTelemetry · GitHub Actions · Vercel",
+  },
+} as const satisfies Record<string, Case>;
 
 export type CaseSlug = keyof typeof cases;
 
 export const doors = [
+  {
+    name: "Trust Passport",
+    line: "Consent-first verification for families arranging marriages across India and the US.",
+    href: "/work/trust-passport",
+    image: trustPassport,
+    fit: "cover",
+  },
   {
     name: "Pretty Prompt",
     line: "A workspace that rewrites a prompt, scores it, and keeps the history.",
